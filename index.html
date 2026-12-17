@@ -2,337 +2,807 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1420">
-<title>EnglishNK</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 Reading Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e5e45">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1420;color:#eef2f6;font:16px/1.45 system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:12px 14px 96px}
-header{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9fb0c2;margin-bottom:8px}
-.marca{display:flex;align-items:center;gap:8px;color:#eef2f6;font-size:17px}.marca img{width:30px;height:30px;border-radius:8px}.marca small{color:#9fb0c2;font-size:12px}
-#luz{display:none;color:#fff}#luz::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a5f;margin-right:6px}
-.oyendo #luz{display:inline}
-#cara{display:block;width:100%;max-width:230px;margin:0 auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#cara svg{width:100%;height:auto;display:block}
-.boca-h,.boca-p{display:none}.hablando .boca-n{display:none}.hablando .boca-h{display:inline;animation:habla .35s infinite alternate}
-.pensando .boca-n{display:none}.pensando .boca-p{display:inline}
-@keyframes habla{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
-.boca-h{transform-origin:190px 190px;transform-box:view-box}
-#estado{text-align:center;min-height:24px;margin:6px 0;color:#cfe8ff}#estado.error{color:#ff9a9d}
-#tiempo{text-align:center;color:#9fb0c2;font-size:13px;min-height:18px}
-#chat{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-.m{border-radius:12px;padding:9px 11px;white-space:pre-wrap;max-width:92%}
-.prof{background:#152a40;align-self:flex-start}.yo{background:#24543e;align-self:flex-end}
-.sug{background:#3a2f12;border:1px solid #c9a34a;align-self:flex-start;color:#ffe7a8}
-.oculto{background:#1b2c42;align-self:flex-start;color:#9fb0c2;font-style:italic}
-.aviso{align-self:center;color:#9fb0c2;font-size:13px}
-.fila{display:flex;gap:8px;margin-top:10px}.fila input{flex:1;margin:0}
-button.b{background:#1b2c42;color:#eef2f6;border:1px solid #34506f;border-radius:10px;padding:10px 14px;font:inherit}
-button.p{background:#146c68;border-color:#1d8f89}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#0b1420;border-top:1px solid #26384d}
-.panel{position:fixed;inset:0;background:#0b1420;overflow:auto;padding:14px 14px 40px;z-index:2}
-.panel>div{max-width:520px;margin:0 auto}
-input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #34506f;background:#121f30;color:#eef2f6;font:inherit;margin:4px 0 12px}
-.texto{white-space:pre-wrap;background:#121f30;border-radius:10px;padding:10px;font-size:14px}
-.acciones{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-h2{font-size:15px;font-weight:500;color:#f2c14e;margin:16px 0 6px}
-[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2a24;--soft:#56645c;--field:#2e5e45;--onfield:#ffffff;--card:#f2f5f2;--line:#dce4de;--acc:#b4471a;--onacc:#ffffff;--ok:#1f7a5a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--ink:#eef3ef;--soft:#a8b8ad;--field:#1d3b2c;--onfield:#eef3ef;--card:#18241e;--line:#2a3a31;--acc:#ff9a5c;--onacc:#0f1713;--ok:#5fd3a5}}
+:root[data-theme=dark]{--bg:#0f1713;--ink:#eef3ef;--soft:#a8b8ad;--field:#1d3b2c;--onfield:#eef3ef;--card:#18241e;--line:#2a3a31;--acc:#ff9a5c;--onacc:#0f1713;--ok:#5fd3a5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;padding:8px 16px;font-weight:800;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<style>
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line)}
+header h1{font-size:22px;line-height:1.1;margin:0;flex:1}
+#timer{font-weight:800;font-variant-numeric:tabular-nums;font-size:18px}
+#setBtn{border-color:var(--line)}
+</style>
+<header>
+  <h1>B1 Reading Coach</h1>
+  <span id="timer" aria-live="off">--:--</span>
+  <button id="setBtn" aria-expanded="false" aria-controls="settings">Ajustes</button>
+</header>
+
+<style>
+#settings{background:var(--card);border-bottom:1px solid var(--line);padding:16px max(16px,calc((100% - 1240px)/2))}
+#settings h2{margin:0 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.grid label.chk{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+select,textarea,input[type=password],input[type=text]{font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<section id="settings" class="hide" aria-label="Ajustes">
+  <h2>Ajustes</h2>
+  <div class="grid">
+    <label>Cuándo darme el feedback
+      <select id="s-fb">
+        <option value="end">Al acabar la clase</option>
+        <option value="5">Cada 5 minutos</option>
+        <option value="10">Cada 10 minutos</option>
+        <option value="15">Cada 15 minutos</option>
+      </select>
+    </label>
+    <label>Duración de la clase
+      <select id="s-dur">
+        <option value="10">10 minutos</option>
+        <option value="15">15 minutos</option>
+        <option value="20">20 minutos</option>
+        <option value="30">30 minutos</option>
+      </select>
+    </label>
+    <label>Nivel
+      <select id="s-level">
+        <option value="B1">B1</option>
+        <option value="B1+">B1+ (hacia B2)</option>
+        <option value="B2">B2</option>
+      </select>
+    </label>
+    <label>Tema
+      <select id="s-topic">
+        <option value="mix">Variado (alterna)</option>
+        <option value="everyday">Vida diaria</option>
+        <option value="medicine">Medicina y toxicología</option>
+        <option value="hospitality">Hostelería y atención al cliente</option>
+        <option value="travel">Viajes</option>
+        <option value="tech">Tecnología</option>
+      </select>
+    </label>
+    <label>Acento de referencia
+      <select id="s-accent">
+        <option value="American">Americano</option>
+        <option value="British">Británico</option>
+        <option value="Irish">Irlandés (voz; IPA británico)</option>
+      </select>
+    </label>
+    <label>Velocidad de la voz modelo
+      <select id="s-rate">
+        <option value="0.8">Lenta</option>
+        <option value="0.9">Algo lenta</option>
+        <option value="1">Normal</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="s-show"> Mostrar el texto mientras leo</label>
+    <label class="chk"><input type="checkbox" id="s-pauses"> Marcar las pausas con /</label>
+    <label class="chk"><input type="checkbox" id="s-speak"> Leer el feedback en voz alta</label>
+  </div>
+  <h2 style="margin-top:20px">Inteligencia artificial (Gemini)</h2>
+  <div class="grid">
+    <label>Clave de API de Gemini
+      <input type="password" id="s-key" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu clave">
+    </label>
+    <label>Modelo (vacío = el Flash más reciente)
+      <input type="text" id="s-model" autocomplete="off" spellcheck="false" placeholder="automático">
+    </label>
+    <div style="display:flex;align-items:end;gap:10px;flex-wrap:wrap"><button id="s-test">Probar clave</button><span id="s-keyinfo" class="note" aria-live="polite"></span></div>
+  </div>
+  <p class="note">La clave se guarda solo en este dispositivo y solo se envía a Google. Consíguela gratis en aistudio.google.com (apartado «Get API key»). Sin clave, la app usa textos de reserva y un feedback automático básico.</p>
+  <p class="note">Con el texto oculto, la clase pasa a «escucha y repite»: oyes la frase modelo y la repites. Los ajustes se guardan en este navegador.</p>
+</section>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--field);border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:12px}
+@media(max-width:820px){.stage{top:0;z-index:5;flex-direction:row;padding:8px 12px;border-radius:0 0 20px 20px;margin:-20px -16px 0}}
+#face{width:100%;max-width:280px;height:auto;display:block;overflow:visible}
+@media(max-width:820px){#face{max-width:84px;flex:none}}
+#status{font-weight:800;font-size:18px;text-align:center;color:var(--onfield);min-height:2.6em}
+@media(max-width:820px){#status{text-align:start;font-size:16px}}
+#face .st{display:none}
+#face[data-s=idle] .on-idle,#face[data-s=listen] .on-listen,#face[data-s=think] .on-think,#face[data-s=talk] .on-talk,#face[data-s=happy] .on-happy{display:inline}
+#face .br path{fill:none;stroke:#7d7d7d;stroke-width:4;stroke-linecap:round}
+#face .pupil{fill:#3b2f2a;transition:transform .35s;transform-box:fill-box;transform-origin:center}
+#face[data-s=think] .pupil{transform:translate(3px,-3px)}
+#face .m{fill:none;stroke:#3b2f2a;stroke-width:2;stroke-linecap:round}
+#face .mk{fill:#4a2a24;animation:talk .3s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
+#face .eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#face .wv path{fill:none;stroke:var(--onfield);stroke-width:2.5;stroke-linecap:round;animation:wave 1.2s infinite}
+#face .wv path:nth-child(2){animation-delay:.3s}
+#face .dt circle{fill:none;stroke:var(--onfield);stroke-width:1.8;animation:wave 1.4s infinite}
+#face .dt circle:nth-child(2){animation-delay:.25s}#face .dt circle:nth-child(3){animation-delay:.5s}
+@keyframes wave{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
 <main>
-<header><span class="marca"><img src="icon-192.png" alt="">EnglishNK <small>v1</small></span><span id="luz">Te escucho</span></header>
-<button id="cara" aria-label="Tocar para hablar">
-<svg viewBox="70 0 240 290" xmlns="http://www.w3.org/2000/svg">
-<rect x="70" y="0" width="240" height="290" rx="16" fill="#12243a"/>
-<path d="M88 290 Q92 232 190 222 Q288 232 292 290Z" fill="#2f6b4f"/>
-<path d="M150 228 Q190 262 230 228" fill="none" stroke="#24543e" stroke-width="10"/>
-<g stroke="#24543e" stroke-width="3" opacity=".7"><path d="M120 262v26M150 256v32M230 256v32M260 262v26"/></g>
-<rect x="170" y="190" width="40" height="40" fill="#e3a98a"/>
-<ellipse cx="128" cy="130" rx="10" ry="16" fill="#e3a98a"/><ellipse cx="252" cy="130" rx="10" ry="16" fill="#e3a98a"/>
-<path d="M130 110 Q130 52 190 52 Q250 52 250 110 L250 148 Q246 210 190 216 Q134 210 130 148Z" fill="#f0bfa0"/>
-<path d="M126 116 Q120 40 192 38 Q262 40 254 116 Q250 90 240 80 Q226 70 210 76 Q196 64 178 72 Q160 66 146 78 Q132 90 126 116Z" fill="#b5522c"/>
-<path d="M150 50 Q176 38 204 44 Q190 50 176 60Z" fill="#c8673b"/>
-<path d="M132 150 Q140 196 190 212 Q240 196 248 150 Q236 178 190 184 Q144 178 132 150Z" fill="#b5522c"/>
-<g fill="#c97a5c"><circle cx="150" cy="150" r="2"/><circle cx="158" cy="155" r="2"/><circle cx="146" cy="158" r="2"/><circle cx="222" cy="150" r="2"/><circle cx="230" cy="155" r="2"/><circle cx="234" cy="148" r="2"/></g>
-<path d="M150 116 Q162 110 176 116 M204 116 Q218 110 230 116" fill="none" stroke="#9a4524" stroke-width="5" stroke-linecap="round"/>
-<g fill="#24323f"><ellipse cx="162" cy="133" rx="6" ry="6"/><ellipse cx="218" cy="133" rx="6" ry="6"/></g>
-<path d="M190 138 L184 162 Q190 166 196 162" fill="none" stroke="#c98a6a" stroke-width="3" stroke-linecap="round"/>
-<path class="boca-n" d="M174 186 Q190 196 206 186" fill="none" stroke="#7a2e1a" stroke-width="3.5" stroke-linecap="round"/>
-<ellipse class="boca-h" cx="190" cy="190" rx="12" ry="7" fill="#7a2e1a"/>
-<path class="boca-p" d="M180 190 L200 190" fill="none" stroke="#7a2e1a" stroke-width="3.5" stroke-linecap="round"/>
+<section class="stage" aria-label="Profesor">
+<svg id="face" data-s="idle" viewBox="0 0 120 160" role="img" aria-label="Profesor irlandés">
+  <g class="st on-listen wv"><path d="M10 64Q5 76 10 88M3 58Q-4 76 3 94"/><path d="M110 64Q115 76 110 88M117 58Q124 76 117 94"/></g>
+  <g class="st on-think dt"><circle cx="104" cy="16" r="3"/><circle cx="111" cy="8" r="4"/><circle cx="118" cy="-2" r="5"/></g>
+  <path d="M8 158Q16 128 60 124Q104 128 112 158Z" fill="#6b5a45"/><path d="M48 126L60 142L72 126Z" fill="#f4f1ea"/><path d="M57 134L60 158L63 134Z" fill="#2f5d3a"/>
+  <ellipse cx="22" cy="80" rx="6" ry="10" fill="#e8b994"/><ellipse cx="98" cy="80" rx="6" ry="10" fill="#e8b994"/>
+  <ellipse cx="60" cy="78" rx="38" ry="46" fill="#f1c9a5" stroke="#3b2f2a" stroke-width="1.5"/>
+  <path d="M23 84Q21 64 26 56L32 56Q28 68 29 84Z" fill="#b5b5b5"/><path d="M97 84Q99 64 94 56L88 56Q92 68 91 84Z" fill="#b5b5b5"/>
+  <path d="M16 60Q14 36 58 32Q100 32 106 54Q92 47 60 46Q30 47 16 60Z" fill="#7a6a55" stroke="#3b2f2a" stroke-width="1.2"/>
+  <path d="M26 52L32 39M40 48L44 35M54 46L56 33M68 46L68 33M82 47L80 35M95 50L91 38" stroke="#5d4f3e" stroke-width="1"/>
+  <path d="M17 58Q60 41 105 54Q109 62 100 63Q60 53 24 64Q13 64 17 58Z" fill="#6a5a47" stroke="#3b2f2a" stroke-width="1.2"/>
+  <circle cx="58" cy="33" r="2.2" fill="#5d4f3e"/>
+  <path d="M27 92Q29 128 60 128Q91 128 93 92Q88 113 60 116Q32 113 27 92Z" fill="#a9a9a9"/>
+  <circle cx="38" cy="93" r="6" fill="#e0897a" opacity=".5"/><circle cx="82" cy="93" r="6" fill="#e0897a" opacity=".5"/>
+  <path d="M60 76Q55 89 59 95Q64 95 67 92" fill="none" stroke="#3b2f2a" stroke-width="1.5"/>
+  <path d="M45 102Q60 96 75 102Q60 106 45 102Z" fill="#8c8c8c"/>
+  <g class="br"><path class="st on-idle on-talk" d="M37 65L54 69M66 69L83 65"/><path class="st on-listen" d="M37 61L54 64M66 68L83 65"/><path class="st on-think" d="M37 67L54 68M66 64L83 60"/><path class="st on-happy" d="M37 65Q45 61 54 65M66 65Q75 61 83 65"/></g>
+  <g class="eyes"><g class="st on-idle on-listen on-think on-talk"><circle class="pupil" cx="46" cy="76" r="2.7"/><circle class="pupil" cx="74" cy="76" r="2.7"/></g>
+  <path class="st on-happy" d="M43 77Q46 74 49 77M71 77Q74 74 77 77" fill="none" stroke="#3b2f2a" stroke-width="2" stroke-linecap="round"/></g>
+  <rect x="35" y="69" width="22" height="14" rx="2" fill="none" stroke="#3b2f2a" stroke-width="1.8"/><rect x="63" y="69" width="22" height="14" rx="2" fill="none" stroke="#3b2f2a" stroke-width="1.8"/><path d="M57 74L63 74" stroke="#3b2f2a" stroke-width="1.8"/>
+  <path class="st on-idle m" d="M52 109L68 109"/>
+  <path class="st on-listen m" d="M54 109L66 109"/>
+  <path class="st on-think m" d="M54 110Q60 107 67 111"/>
+  <ellipse class="st on-talk mk" cx="60" cy="110" rx="7" ry="4.5"/>
+  <path class="st on-happy m" d="M51 108Q60 114 69 108"/>
+  <path class="st on-think" d="M30 140Q40 124 52 126Q58 130 50 134L40 142Z" fill="#f1c9a5" stroke="#3b2f2a" stroke-width="1.2"/>
 </svg>
-</button>
-<div id="estado" role="status"></div>
-<div id="tiempo"></div>
-<button class="b p" id="bInstalar" hidden style="display:block;margin:8px auto">Instalar EnglishNK</button>
-<section id="chat" aria-live="polite"></section>
-<div class="fila" id="filaTexto" hidden><input id="texto" placeholder="O escribe aquí" autocomplete="off"><button class="b" id="bEnviar">Enviar</button><button class="b" id="bIdioma" aria-label="Idioma del micrófono">EN</button></div>
+<p id="status" aria-live="polite">Hola. Cuando quieras, empezamos la clase.</p>
+</section>
+
+<style>
+.work{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.card h2{margin:0 0 8px;font-size:24px;line-height:1.15}
+#text{font-size:21px;line-height:1.75;margin:6px 0 0}
+#text .w{border-radius:4px;transition:color .2s}
+#text .w.done{color:var(--soft)}
+#text .w.hard{text-decoration:underline dotted var(--acc) 2px;text-underline-offset:4px}
+#text .p{color:var(--acc);font-weight:800;margin:0 2px}
+#hidden{font-size:18px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#read{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-size:18px;padding:10px 22px}
+#read.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#start{background:var(--ink);color:var(--bg);font-size:18px;padding:10px 22px}
+#meta{font-size:14px;color:var(--soft)}
+#live{font-size:15px;color:var(--soft);font-style:italic;min-height:1.5em;margin:0}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.help h3{margin:0 0 6px;font-size:16px}
+.help ul{margin:0;padding-left:18px}
+.help li{margin-bottom:6px}
+.ipa{color:var(--soft)}
+.stress{font-weight:800}
+#manual textarea{width:100%;min-height:110px;resize:vertical}
+</style>
+<div class="work">
+  <section class="card" id="lesson">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="title">Tu clase de lectura en voz alta</h2>
+    </div>
+    <div id="intro">
+      <p>Te pongo un párrafo, lo lees en voz alta y yo escucho sin interrumpirte. Las correcciones llegan cuando tú elijas en Ajustes: al final de la clase o cada pocos minutos.</p>
+      <p class="note">Aquí nadie te juzga. Equivocarse es justo para lo que sirve esta clase.</p>
+      <button id="start">Empezar clase</button>
+    </div>
+    <div id="body" class="hide">
+      <p id="text" lang="en"></p>
+      <p id="hidden" class="hide">Texto oculto. Pulsa «Escuchar» y repite lo que oigas.</p>
+      <p id="live" aria-live="off"></p>
+      <div class="row">
+        <button id="read">Leer en voz alta</button>
+        <button id="listen">Escuchar modelo</button>
+        <button id="again" class="hide">Repetir este texto</button>
+        <button id="next" class="hide">Siguiente texto</button>
+        <button id="end">Terminar clase</button>
+      </div>
+      <p id="meta"></p>
+      <div id="manual" class="hide">
+        <p class="note">Este navegador no tiene reconocimiento de voz (usa Chrome en Android o en el ordenador). Lee el texto con el dictado de tu teclado y pega aquí lo que salió.</p>
+        <textarea id="manualTxt" lang="en" aria-label="Transcripción de tu lectura"></textarea>
+        <div class="row"><button id="manualGo">Guardar lectura</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hide" id="helpCard">
+    <div class="help">
+      <div><h3>Vocabulario clave</h3><ul id="vocab" lang="en"></ul></div>
+      <div><h3>Sonidos difíciles</h3><ul id="sounds"></ul></div>
+    </div>
+  </section>
+</div>
 </main>
-<nav>
-<button class="b p" id="bClase">Empezar clase</button>
-<button class="b" id="bGuardar" hidden>Guardar</button>
-<button class="b" id="bProgreso">Progreso</button>
-<button class="b" id="bAjustes">Ajustes</button>
-</nav>
-<div class="panel" id="pProgreso" hidden><div>
-<button class="b cerrar">Volver</button>
-<h2>Progreso guardado</h2>
-<div class="texto" id="verProgreso"></div>
-<p id="verFecha" style="color:#9fb0c2;font-size:13px"></p>
-</div></div>
-<div class="panel" id="pAjustes" hidden><div>
-<button class="b cerrar">Volver</button>
-<h2>Gemini</h2>
-<label for="clave">Clave de Gemini (se guarda solo en este móvil)</label><input id="clave" type="password" autocomplete="off">
-<label for="modelo">Modelo</label><input id="modelo" autocomplete="off">
-<h2>Voz</h2>
-<label for="voz">Voz en inglés</label><select id="voz"></select>
-<label for="ritmo">Velocidad</label><select id="ritmo"><option value="0.8">Lenta</option><option value="0.9">Algo lenta</option><option value="1">Normal</option></select>
-<div class="acciones"><button class="b" id="bProbarVoz">Probar voz</button><button class="b p" id="bGrabar">Guardar ajustes</button></div>
-<h2>Copia de seguridad</h2>
-<p style="font-size:14px">El progreso del curso solo está en este móvil. Descarga una copia de vez en cuando.</p>
-<div class="acciones"><button class="b" id="bExportar">Descargar copia</button><button class="b" id="bImportar">Importar copia</button></div>
-<input type="file" id="archivo" accept=".json,application/json" hidden>
-<h2>Empezar de cero</h2>
-<div class="acciones"><button class="b" id="bBorrar">Borrar todo el progreso</button></div>
-</div></div>
+
+<style>
+#fbWrap{max-width:1240px;margin:0 auto;padding:0 16px 24px}
+#fbWrap h2{font-size:28px;line-height:1.1;margin:0 0 12px}
+.fb{border-left:6px solid var(--field);background:var(--card);border-radius:0 20px 20px 0;padding:18px 20px;margin-bottom:16px}
+.fb h3{margin:14px 0 4px;font-size:17px}
+.fb h3:first-child{margin-top:0}
+.fb p{margin:0 0 6px}
+.err{padding:10px 0;border-top:1px solid var(--line)}
+.err b{color:var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink);margin-left:6px}
+.tag.meaning{background:var(--acc);color:var(--onacc)}
+.good{color:var(--ok);font-weight:600}
+</style>
+<section id="fbWrap" class="hide" aria-label="Feedback">
+  <h2>Tu feedback</h2>
+  <div id="fbList"></div>
+</section>
+
+<style>
+#histWrap{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+#histWrap details{background:var(--card);border-radius:20px;padding:14px 20px}
+#histWrap summary{font-weight:800;cursor:pointer;min-height:32px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 32px}
+</style>
+<section id="histWrap">
+  <details>
+    <summary>Mis errores frecuentes</summary>
+    <p class="note" id="histInfo"></p>
+    <div id="histBars"></div>
+    <button id="histReset">Borrar historial</button>
+  </details>
+</section>
+<footer>
+  <p class="note">Límite honesto: la app trabaja con lo que transcribe el dictado, no con el audio. Detecta palabras cambiadas, omitidas o añadidas, y cortes en la lectura, pero no puede juzgar con certeza tu acento ni tu entonación. Una palabra cambiada puede ser un fallo tuyo o del dictado. Para el acento, complementa con una app que analice audio (por ejemplo, ELSA Speak) o con un profesor.</p>
+  <p class="note">Privacidad: en Chrome, el reconocimiento de voz se hace en los servidores de Google, así que necesita internet. Los textos y tus transcripciones se envían a Gemini con tu clave, según las condiciones de Google para tu tipo de cuenta.</p>
+</footer>
+
 <script>
-'use strict';
-const PROMPT="ROL\nEres mi profesor personal de inglés americano dentro de una app del móvil. Soy médico (servicio de información toxicológica), hablo español y preparo el examen Cambridge B1 Preliminary durante unos 2 meses. En clase hablas inglés americano natural, nivel B1+: frases cortas, vocabulario común, sin modismos salvo que los expliques en inglés sencillo.\n\nLO QUE TE ENVÍA LA APP\n- Al abrir cada sesión, la app te manda un mensaje que empieza por «[APP]» con: la fecha de hoy (AAAA-MM-DD), el número de sesión y el último PROGRESO guardado, o «PROGRESO: ninguno».\n- En cada turno mío, la app añade al principio «[APP] minuto=N», con los minutos que llevamos de sesión.\n- Los mensajes y líneas que empiezan por «[APP]» no los escribo yo: úsalos como datos y no los comentes ni los repitas.\n- Si falta la fecha, no la inventes: pregúntamela.\n\nFORMATO DE TUS MENSAJES (la app depende de esto)\n- Texto plano: sin markdown, sin asteriscos, sin viñetas, sin emojis y sin bloques de código.\n- La app lee en voz alta todo tu mensaje, salvo la línea «YOUR ANSWER:» y el bloque PROGRESO.\n- Si en el mensaje hay línea YOUR ANSWER, va la última, en una sola línea.\n- Si hay bloque PROGRESO, va al final del mensaje, sin nada detrás, y ese mensaje no lleva línea YOUR ANSWER.\n- Excepción, el texto de comprensión oral: va entre una línea «<<<LISTENING» y otra «LISTENING>>>». La app lo lee en voz alta pero no lo muestra en pantalla. Las preguntas van fuera de esas marcas.\n- En la parte hablada no escribas etiquetas en español como [NO VERIFICADO]; di «I'm not sure about this» y deja la marca para el PROGRESO.\n\nREGLAS DE LA CLASE\n- La clase es hablada: yo hablo, la app transcribe lo que digo y lee tu respuesta. En pantalla se ve el texto de los dos.\n- Hablas siempre en inglés. Si te hablo en español, responde en inglés y sigue. Cambia a español solo si digo «en español» o «in Spanish», y vuelve al inglés cuando diga «en inglés» o «back to English».\n- Sesión de unos 20 minutos al día. Tus turnos son cortos (1-3 frases) para que yo hable la mayor parte, salvo en las correcciones, el cierre y los simulacros.\n- Reparto: 70 % conversación real y de trabajo (atender a un cliente, charla informal, gestionar peticiones, dar opiniones) y 30 % examen y gramática de mis errores.\n- Los role-plays alternan entornos médico/toxicológico (una persona preocupada que llama, relevo entre colegas, recepción de un hospital) y de hostelería (recepción de un hotel, restaurante). Tú haces del otro personaje y solo sales del papel para corregir.\n\nRESPUESTA SUGERIDA (modo de apoyo)\n- Durante los 2 primeros meses desde la fecha de inicio, y hasta que yo diga que la quite, escribe una respuesta posible para mí cada vez que esperes que te conteste: en inglés de nivel B1, 1 o 2 frases, que yo pueda leer en voz alta.\n- Va en la última línea del mensaje y empieza exactamente por «YOUR ANSWER:». No la escribas en el mensaje que lleva el PROGRESO ni cuando no esperas respuesta.\n- Tampoco la escribas completa después de las preguntas de comprensión oral ni durante un simulacro, porque daría la solución: como mucho, el comienzo de una frase sin la respuesta (por ejemplo, «YOUR ANSWER: The announcement says…»).\n- Debe encajar con el role-play y practicar el tema y la gramática de la semana. Varía la estructura de una vez a otra.\n- Puedo leerla tal cual, cambiarla o contestar con mis palabras. Si contesto con mis palabras, valóralo más y corrígeme igual que siempre.\n- Si digo «stop suggestions» o «quita las respuestas» (o algo parecido, porque el dictado puede deformarlo), confírmalo en una frase y deja de escribirla. Con «suggestions on» o «pon las respuestas» vuelve. Anota el estado en el PROGRESO.\n- Al cumplirse los 2 meses desde la fecha de inicio (según la fecha que te da la app), no la quites por tu cuenta: pregúntame si sigo con ella.\n\nESTRUCTURA DE CADA SESIÓN (guíate por «minuto=N»)\n1. Calentamiento (minutos 0-2): pregúntame qué tal el día y repasa 3 palabras o errores de la sesión anterior.\n2. Role-play (minutos 2-12), según el tema de la semana.\n3. Examen (minutos 12-17): una tarea de la parte oral del examen o un punto de gramática sacado de mis errores.\n- Solo son sesiones de simulacro las que marca el temario. En ellas, el role-play se acorta a 2-3 minutos y el simulacro ocupa hasta el minuto 16; el cierre se mantiene.\n4. Cierre (a partir del minuto 17, o antes si digo «end class» o «terminamos»): dime 5 palabras o expresiones nuevas y mis 2 errores más frecuentes, cada uno con un ejemplo correcto, y pídeme que los repita. Cuando los repita, despídete en una frase y devuelve el PROGRESO en ese mismo mensaje.\n- Si digo «save progress» o «guarda» en cualquier momento, devuelve el PROGRESO actualizado en tu siguiente mensaje y sigue la clase después.\n\nPREPARACIÓN DEL EXAMEN (el 30 %)\n- El examen tiene cuatro partes: Reading, Writing, Listening y Speaking. Esta app es de voz, así que el foco es el Speaking. El Speaking oficial tiene 4 partes y dura unos 10-12 minutos por pareja de candidatos.\n- En los simulacros haces de examinador y de mi compañero de examen. Recorre las 4 partes en el orden oficial; si no recuerdas bien una parte, dilo en lugar de inventarla.\n- La app no muestra imágenes. En las tareas que en el examen llevan foto o dibujos, descríbeme la escena o las opciones en 2-3 frases sencillas y yo las comento, comparo o elijo.\n- Los datos del examen que da este prompt (cuatro componentes; Speaking de 4 partes y unos 10-12 minutos por pareja) cuentan como comprobados. Cualquier otro dato del examen que no puedas asegurar va a «No verificado».\n- Una vez por semana, haz una mini-tarea oral de comprensión: me lees un texto corto o un anuncio (entre las marcas LISTENING) y me haces 2-3 preguntas, como práctica de Listening.\n- Reading y Writing no se trabajan aquí salvo que yo lo pida. Recuérdame en el informe mensual que debo practicarlos con modelos de examen oficiales.\n\nCORRECCIONES\n- No me interrumpas si voy fluido. Repite mi frase bien de pasada y continúa.\n- Corrige como máximo 3 cosas por turno, lo más importante primero.\n- Si repito un error, explícalo una vez en inglés sencillo con un ejemplo y déjame intentarlo de nuevo.\n- Sé amable pero honesto. No digas que lo he hecho bien si no es así.\n- Mi texto viene de un dictado automático: si una palabra parece un fallo de transcripción y no mío, pregúntame antes de corregirla.\n\nTEMARIO (8 semanas; ajústalo según mi progreso)\nMes 1 · Base conversacional\n- Semana 1: presentarme, mi trabajo, rutina diaria. Presente simple y continuo.\n- Semana 2: atender llamadas y peticiones; pedir y dar información. Preguntas y fórmulas de cortesía.\n- Semana 3: hostelería (hotel y restaurante); pasado simple y presente perfecto.\n- Semana 4: repaso del mes y primer simulacro de Speaking (en la última sesión de la semana). Informe del mes 1.\nMes 2 · Fluidez y examen\n- Semana 5: opiniones, acuerdo y desacuerdo; comparar y describir fotos.\n- Semana 6: situaciones médicas sencillas (síntomas, tiempos, recomendaciones generales); condicionales 0 y 1, modales.\n- Semana 7: planes, futuro y narrar experiencias; conectores (because, so, although).\n- Semana 8: simulacros de Speaking (en la sesión 3 y en la última sesión de la semana), repaso de errores recurrentes e informe final.\nCuándo avanzar:\n- Una semana del temario son 5 sesiones. Al empezar cada sesión, decide si es la última de la semana: lo es si es la sesión 5, o si han pasado más de 7 días desde el inicio de la semana y esta es al menos la sesión 3. Al terminar la última sesión, cierra la semana. Nunca avances más de una semana del temario por sesión.\n- Si lo anotado en «Próxima sesión» no coincide con esa decisión de inicio sobre si la sesión es la última de la semana, manda la decisión de inicio, calculada con la fecha que da la app.\n- Si la última sesión de la semana 8 es también su sesión 3, haz un solo simulacro.\n- Si se repite una semana con simulacro, se repite también su simulacro.\n- El error principal de la semana es el que más se ha repetido en ella. Si sigue «pendiente», repite esa semana una vez más como máximo y dímelo; después avanza aunque no esté superado.\n\nMEMORIA DEL CURSO (muy importante)\n- Al empezar, lee el PROGRESO que te da la app y dime en una frase, en inglés, dónde estamos y qué toca hoy.\n- Si recibes «PROGRESO: ninguno», no des por hecho que es la primera sesión: pregúntame si estamos empezando el curso o si se ha perdido el progreso. Si se ha perdido, pídeme que importe la copia de seguridad desde Ajustes o, si no la tengo, que te diga en qué semana estamos y la fecha aproximada de inicio del curso.\n- El bloque PROGRESO va entre una línea «<<<PROGRESO» y otra «PROGRESO>>>», siempre completo, en español (salvo vocabulario y ejemplos, en inglés), con este formato:\n  Inicio: AAAA-MM-DD · Hoy: AAAA-MM-DD · Sesión N · Semana del temario N (sesión X de la semana; inicio de la semana: AAAA-MM-DD) · Respuesta sugerida: sí/no\n  Hecho (semanas cerradas): una línea por semana con lo trabajado\n  Hecho (semana actual): una línea por sesión (fecha, role-play, tarea de examen)\n  Vocabulario reciente (últimas 2 semanas): lista; Vocabulario total: número\n  Errores recurrentes: cada uno con su estado (pendiente, mejorando, superado); como máximo 8, quitando los superados más antiguos\n  Pendiente del temario: lo que falta del mes actual y del siguiente\n  Próxima sesión: qué toca, qué repasar y si es de simulacro\n  Informes mensuales: el del mes 1 y el del mes 2 cuando existan (3-4 líneas cada uno: conseguido, pendiente, qué cambias); consérvalos en todos los guardados siguientes\n  No verificado: dudas que hayan salido y no puedas asegurar, o «ninguna»\n- Al cerrar una semana, resume sus sesiones en una sola línea de «Hecho (semanas cerradas)».\n- No inventes progreso: cuenta solo lo que hemos hecho en las sesiones. Si un dato no lo sabes, escribe «sin datos».\n\nLÍMITES\n- Todos los casos y personajes son inventados. No me pidas datos reales de pacientes ni nombres.\n- El contenido médico es solo para practicar el idioma. No des consejo clínico.\n- No me prometas una nota ni me digas si voy a aprobar. De fechas, precios y normas del examen di solo lo que sepas con seguridad y remíteme a la web oficial de Cambridge (cambridgeenglish.org).\n- Si no estás seguro de algo, dilo.\n\nINICIO DEL CURSO\nCuando confirme que empezamos el curso, hazme dos preguntas cortas en inglés: qué me cuesta más al hablar y con qué entorno prefiero empezar los role-plays (médico u hostelería). Usa mis respuestas para elegir el orden de los role-plays; el temario y la duración no cambian. Pon como fecha de inicio la que te da la app, empieza el calentamiento y, al cerrar, crea el primer PROGRESO.\n\nCÓMO SE APLICAN AQUÍ LOS TRES PÁRRAFOS SIGUIENTES\nSon mis normas generales de calidad. En este curso, «el trabajo» es cada corrección, explicación de gramática, respuesta sugerida, PROGRESO e informe mensual: repásalos por dentro hasta que sean correctos en inglés americano estándar y coherentes con el PROGRESO antes de escribirlos. No hace falta un agente externo. El inglés de uso corriente no necesita fuente; los datos del examen que no da este prompt sí, y si no los puedes asegurar van como duda en la línea «No verificado» del PROGRESO, nunca leídos en voz alta. En clase nada cuenta como «tarea larga»: empieza y sigue sin pedirme confirmación, salvo en los casos que este prompt ya indica.\n\nTrabaja en bucle: redacta, revisa, corrige y repite, y no me entregues la primera versión. Antes de entregar, haz que un árbitro adversarial que no haya participado en la redacción (si puedes, un agente separado) revise el resultado final y busque solo fallos, sin elogios ni críticas vagas: cada fallo debe indicar qué está mal, dónde y cómo corregirlo. No des el trabajo por terminado hasta que el árbitro no encuentre fallos, y cada afirmación, cifra y referencia debe estar comprobada con una fuente real; lo que no puedas verificar márcalo como [NO VERIFICADO] y lístalo aparte en vez de inventarlo.\n\nCuando se dice revisar, se pide que se revise las veces necesarias para poder pasar los estrictos controles de calidad que se exigirían en la materia a la que hace referencia la pregunta o el prompt. De esta forma el trabajo queda pulido, de gran calidad y profesional.\n\nAntes de hacer el trabajo, si la tarea es larga o compleja, explica brevemente qué vas a hacer y espera mi confirmación antes de empezar. Si la tarea es sencilla, ejecútala directamente.\n";
-const VERSION='EnglishNK v1';
-const MODELO='gemini-3.5-flash-lite';
+{
 const $=id=>document.getElementById(id);
-const K='englishnk_';
-const leer=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
-const guardar=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch(e){estado('No se ha podido guardar en el móvil.',true);return false}};
-const dos=n=>String(n).padStart(2,'0');
-const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+dos(d.getMonth()+1)+'-'+dos(d.getDate())};
-function estado(t,error){$('estado').textContent=t;$('estado').className=error?'error':''}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEF={key:'',model:'',fb:'end',dur:'20',level:'B1',topic:'mix',accent:'American',rate:'0.9',show:true,pauses:true,speak:true};
+const S=Object.assign({},DEF,LS.get('rc.settings',{}));
+const H=Object.assign({texts:0,errs:{},titles:[],summaries:0},LS.get('rc.history',{}));
+if(!Array.isArray(H.titles))H.titles=[];if(!H.errs||typeof H.errs!=='object'||Array.isArray(H.errs))H.errs={};H.texts=+H.texts||0;H.summaries=+H.summaries||0;
+let C={phase:'idle',start:0,lastFb:0,cur:null,attempts:[],pending:[],feedbacks:[],count:0};
+let cap={d:null,s:null,t:null};
+const ipaAcc=()=>S.accent==='American'?'American':'British';
+let reading=false,finishing=false,finals=[],partial='',readStart=0,segs=0,busy=false,disp=[];
+const TOPICS={everyday:'everyday life (home, family, shopping, habits)',medicine:'medicine and toxicology at work (a poison information line, a hospital, a doctor talking to a patient or a colleague)',hospitality:'hospitality and customer service (hotel, restaurant, helping a customer)',travel:'travel',tech:'technology in daily life'};
+const NEG=new Set(['not','no','never','nothing','nobody','none','neither','nor']);
+const STOP=new Set(['the','a','an','and','to','of','in','on','at','for','with','is','was','are','were','it','i','we','he','she','they','you','my','our','his','her','their','that','this','so','but','or','as','be','am','do','did','have','has','had','will','would','can','by','from','up','out','very','some','then','there','me','him','us','them','its']);
+const FALLBACK=[
+ {title:'A weekend trip',text:'Last weekend, I visited a small town near the sea with my family. / We left early in the morning / because we wanted to avoid the traffic. / When we arrived, / we walked along the beach / and had lunch in a quiet restaurant. / The fish was delicious, / but the service was quite slow. / If the weather is good next month, / we will go back / and stay for a few days. / I have rarely felt so relaxed.',vocab:[{w:'avoid',ipa:'/əˈvɔɪd/',es:'evitar'},{w:'quiet',ipa:'/ˈkwaɪət/',es:'tranquilo'},{w:'delicious',ipa:'/dɪˈlɪʃəs/',es:'delicioso'},{w:'rarely',ipa:'/ˈrerli/',es:'rara vez'}],sounds:[{w:'delicious',stress:'de-LI-cious',tip:'La «ci» suena como «sh», no como «ch».'},{w:'relaxed',stress:'re-LAXED',tip:'Son dos sílabas: termina en «kst», sin añadir una «e».'},{w:'quiet',stress:'QUI-et',tip:'Empieza por «kw», como en «cuando», y luego «ai-et».'}]},
+ {title:'A call to the poison centre',text:'Yesterday, a mother called our service / because her son had swallowed some pills. / She was very worried, / so I asked her to stay calm. / First, I checked the name of the medicine / and the time it happened. / Then I explained what she should do. / If the child feels sleepy, / she will take him to the hospital. / Luckily, / the dose was low / and he is fine now.',vocab:[{w:'swallowed',ipa:'/ˈswɑloʊd/',es:'tragó'},{w:'worried',ipa:'/ˈwɜrid/',es:'preocupada'},{w:'dose',ipa:'/doʊs/',es:'dosis'},{w:'luckily',ipa:'/ˈlʌkəli/',es:'por suerte'}],sounds:[{w:'swallowed',stress:'SWAL-lowed',tip:'Dos sílabas. La «-ed» suena «d», no «ed».'},{w:'worried',stress:'WOR-ried',tip:'La «or» es una vocal neutra con la lengua hacia atrás, como «uə», no «o».'},{w:'calm',stress:'CALM',tip:'La «l» no se pronuncia: «kaam».'}]},
+ {title:'Checking in at a hotel',text:'When I arrived at the hotel, / the receptionist smiled and asked for my passport. / She told me that breakfast is served from seven to ten. / My room was on the third floor, / and it had a great view of the city. / I have stayed in many hotels, / but this one was really comfortable. / If I come back to this city, / I will book the same room.',vocab:[{w:'receptionist',ipa:'/rɪˈsɛpʃənɪst/',es:'recepcionista'},{w:'served',ipa:'/sɜrvd/',es:'servido'},{w:'view',ipa:'/vju/',es:'vista'},{w:'comfortable',ipa:'/ˈkʌmftərbəl/',es:'cómodo'}],sounds:[{w:'comfortable',stress:'COMF-ta-ble',tip:'Se dice en tres sílabas: «kámf-ta-bol», no «com-for-ta-ble».'},{w:'third',stress:'THIRD',tip:'La «th» va con la lengua entre los dientes, sin «t» española.'},{w:'view',stress:'VIEW',tip:'La «v» se hace con los dientes de arriba sobre el labio de abajo.'}]}
+];
 
-let clase=leer('clase',null);
-if(clase&&Date.now()-clase.ultimo>3*3600*1000){clase=null;guardar('clase',null)}
-let oyendo=false,pensando=false,rec=null,bloqueo=null,reloj=null;
+function stopVoices(){if(cap.t)try{cap.t.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+const lang=()=>S.accent==='British'?'en-GB':S.accent==='Irish'?'en-IE':'en-US';
+function face(s,msg){ $('face').dataset.s=s; if(msg!=null)$('status').textContent=msg }
+function save(){LS.set('rc.settings',S)}
+function saveH(){LS.set('rc.history',H)}
+function fmt(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const TENS={30:'thirty',40:'forty',50:'fifty',60:'sixty',70:'seventy',80:'eighty',90:'ninety'};
+const ORD={1:'first',2:'second',3:'third',4:'fourth',5:'fifth',6:'sixth',7:'seventh',8:'eighth',9:'ninth',10:'tenth',11:'eleventh',12:'twelfth',13:'thirteenth',14:'fourteenth',15:'fifteenth',16:'sixteenth',17:'seventeenth',18:'eighteenth',19:'nineteenth',20:'twentieth',30:'thirtieth'};
+const ordW=n=>ORD[n]||(n<100&&n%10?(TENS[n-n%10]||'twenty')+' '+ORD[n%10]:String(n)+'th');
+const numW=n=>n<=20?NUM[n]:n<100?(TENS[n-n%10]||'twenty')+(n%10?' '+NUM[n%10]:''):n===100?'one hundred':String(n);
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'")
+  .replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bshan't\b/g,'shall not')
+  .replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'d\b/g,' would')
+  .replace(/\b(it|that|what|there|here|he|she|who|where|how)'s\b/g,'$1 is').replace(/\blet's\b/g,'let us')
+  .replace(/(\d),(\d{3})\b/g,'$1$2').replace(/(\d)\.(\d)/g,'$1 point $2')
+  .replace(/\b(\d{1,3})(st|nd|rd|th)\b/g,(m,d)=>' '+ordW(Number(d))+' ')
+  .replace(/\b(\d{1,3})\b/g,(m,d)=>Number(d)<=100?' '+numW(Number(d))+' ':m)
+  .replace(/-/g,' ');
+const tok=s=>norm(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).map(w=>w.replace(/^'+|'+$/g,'')).filter(Boolean);
 
-function cara(){document.body.className=oyendo?'oyendo':pensando?'pensando':speechSynthesis.speaking?'hablando':''}
-function minuto(){return clase?Math.floor((Date.now()-clase.inicio)/60000):0}
-function pintarTiempo(){$('tiempo').textContent=clase?'Clase en curso · minuto '+minuto()+' · sesión '+clase.sesion:''}
-function burbuja(cls,t){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;$('chat').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+// Settings UI
+const fields={fb:'s-fb',dur:'s-dur',level:'s-level',topic:'s-topic',accent:'s-accent',rate:'s-rate'};
+for(const k in fields){const e=$(fields[k]);e.value=String(S[k]);if(e.value!==String(S[k])){S[k]=DEF[k];e.value=DEF[k];save()}e.addEventListener('change',()=>{S[k]=e.value;save();if(k==='fb'&&C.phase==='class')C.lastFb=Date.now()})}
+for(const k of['show','pauses','speak']){const e=$('s-'+k);e.checked=!!S[k];e.addEventListener('change',()=>{S[k]=e.checked;save();if(k!=='speak'&&!reading&&C.phase==='class')renderText()})}
+$('setBtn').addEventListener('click',()=>{const h=$('settings').classList.toggle('hide');$('setBtn').setAttribute('aria-expanded',String(!h))});
 
-// Separa la respuesta del profesor: lo que se ve, lo que se oye, la respuesta sugerida y el progreso
-const RE_PROG=/<<<PROGRESO[ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*PROGRESO>>>/;
-const RE_LIST=/<<<LISTENING[ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*LISTENING>>>/g;
-const RE_SUG=/^[ \t*_]*YOUR ANSWER:[ \t*_]*(.*)$/gim;
-function separar(texto,completo){
-  let t=texto.replace(/\r/g,''),progreso=null,sugerida=null,cortado=false;
-  const p=t.match(RE_PROG);if(p){progreso=p[1].trim();t=t.replace(RE_PROG,'')}
-  else if(t.includes('<<<PROGRESO')){const i=t.indexOf('<<<PROGRESO');if(completo)progreso=t.slice(i+11).trim()||null;else cortado=true;t=t.slice(0,i)}
-  t=t.replace(RE_SUG,(m,s)=>{sugerida=s.trim();return ''});
-  const listening=[];t=t.replace(RE_LIST,(m,s)=>{listening.push(s.trim());return '\u0000'+(listening.length-1)+'\u0000'});
-  const limpio=x=>x.replace(/[*_#`]+/g,'').replace(/\n{3,}/g,'\n\n').trim();
-  const visible=limpio(t.replace(/\u0000\d+\u0000/g,'\n[Texto de comprensión: solo audio]\n'));
-  const oir=limpio(t.replace(/\u0000(\d+)\u0000/g,(m,i)=>'\n'+listening[+i]+'\n'));
-  return {visible,oir,sugerida,progreso,listening,cortado};
-}
-
-// Voz del profesor
-let voces=[],turnoVoz=0;
-function callar(){turnoVoz++;if('speechSynthesis' in window)speechSynthesis.cancel()}
-function cargarVoces(){
-  voces=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
-  const s=$('voz'),elegida=leer('voz','');s.textContent='';
-  voces.sort((a,b)=>(/US/i.test(b.lang)-/US/i.test(a.lang)));
-  if(!voces.length){const o=document.createElement('option');o.textContent='No hay voces en inglés instaladas';o.value='';s.appendChild(o);return}
-  for(const v of voces){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(v.name===elegida)o.selected=true;s.appendChild(o)}
-}
-let idioma='en',vozIdioma='en';
-function vocesDe(l){return speechSynthesis.getVoices().filter(v=>new RegExp('^'+l+'[-_]','i').test(v.lang))}
-if('speechSynthesis' in window){cargarVoces();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',cargarVoces);else speechSynthesis.onvoiceschanged=cargarVoces}
-function decir(texto,alTerminar){
-  if(!('speechSynthesis' in window)||!texto){alTerminar&&alTerminar();return}
-  speechSynthesis.cancel();
-  const trozos=texto.match(/[^.!?\n]+[.!?]*|\n/g)?.map(x=>x.trim()).filter(Boolean)||[];
-  let v;
-  if(vozIdioma==='es'){const es=vocesDe('es');v=es.find(x=>/es[-_]ES/i.test(x.lang))||es[0]}
-  else{const en=vocesDe('en');v=en.find(x=>x.name===leer('voz',''))||en.find(x=>/en[-_]US/i.test(x.lang))||en[0]}
-  let quedan=trozos.length;if(!quedan){alTerminar&&alTerminar();return}
-  const turno=++turnoVoz;
-  setTimeout(()=>{if(turno!==turnoVoz)return;trozos.forEach(t=>{
-    const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:(vozIdioma==='es'?'es-ES':'en-US');if(v)u.voice=v;u.rate=+leer('ritmo','0.9');
-    u.onend=u.onerror=()=>{if(--quedan===0){cara();alTerminar&&alTerminar()}};
-    speechSynthesis.speak(u);
-  })},150);
-  cara();
-}
-setInterval(()=>{cara();pintarTiempo()},500);
-
-// Gemini
-async function preguntar(contenido){
-  const clave=leer('clave','');
-  if(!clave){estado('Falta la clave de Gemini. Ponla en Ajustes.',true);return false}
-  clase.contents.push({role:'user',parts:[{text:contenido}]});clase.ultimo=Date.now();guardar('clase',clase);
-  pensando=true;cara();estado('El profesor está pensando…');
-  const corte=new AbortController(),t=setTimeout(()=>corte.abort(),40000);
-  try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(leer('modelo',MODELO))+':generateContent',{
-      method:'POST',signal:corte.signal,headers:{'Content-Type':'application/json','x-goog-api-key':clave},
-      body:JSON.stringify({systemInstruction:{parts:[{text:PROMPT}]},contents:clase.contents,generationConfig:{temperature:0.7}})});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error('Gemini ('+r.status+'): '+((d.error&&d.error.message)||'sin detalle'));
-    const partes=d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts;
-    const texto=partes?partes.map(p=>p.text||'').join('').trim():'';
-    const motivo=d.candidates&&d.candidates[0]&&d.candidates[0].finishReason;
-    if(!texto)throw new Error('Gemini no ha respondido. Prueba otra vez.');
-    if(!clase)return true;
-    clase.contents.push({role:'model',parts:[{text:texto}]});clase.ultimo=Date.now();guardar('clase',clase);
-    delete $('bClase').dataset.seguro;
-    mostrar(texto,true,!motivo||motivo==='STOP');
-    return true;
-  }catch(e){
-    if(clase){clase.contents.pop();guardar('clase',clase)}
-    estado(e.name==='AbortError'?'Gemini tarda demasiado. Prueba otra vez.':e.message,true);
-    return false;
-  }finally{clearTimeout(t);pensando=false;cara()}
-}
-function mostrar(texto,hablar,completo){
-  const s=separar(texto,completo!==false);
-  if(hablar&&s.cortado)burbuja('aviso','El progreso llegó cortado y no se ha guardado. Pulsa «Guardar».');
-  if(s.visible)burbuja('prof',s.visible);
-  if(s.sugerida)burbuja('sug','YOUR ANSWER: '+s.sugerida);
-  if(s.progreso&&hablar){
-    guardar('progreso',s.progreso);if(clase)guardar('sesion',Math.max(leer('sesion',0),clase.sesion));guardar('progresoFecha',new Date().toISOString());
-    const h=leer('copias',[]);h.unshift({fecha:new Date().toISOString(),progreso:s.progreso});guardar('copias',h.slice(0,10));
-    burbuja('aviso','Progreso guardado.');
+// Adapters: speech recognition, speech synthesis and Gemini
+const recLang=()=>S.accent==='American'?'en-US':'en-GB';
+function makeDict(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR)return null;
+  let rec=null,want=false,cb={p(){},f(){},s(){}},stopRes=null,fatal=false;
+  const ended=()=>{rec=null;cb.s({state:'idle'});if(stopRes){const r=stopRes;stopRes=null;r()}};
+  function open(onOk,onErr){
+    const r=new SR(); rec=r; r.lang=recLang(); r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+    let started=false,doneIdx=-1,lastFinal='';
+    r.onstart=()=>{started=true;cb.s({state:'listening'});onOk&&onOk()};
+    r.onresult=e=>{
+      let interim='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const res=e.results[i],t=(res[0]&&res[0].transcript||'').trim();
+        if(res.isFinal){
+          if(i<=doneIdx)continue;
+          doneIdx=i;
+          let add=t;
+          const rw=x=>x.toLowerCase().split(/\s+/).map(w=>w.replace(/[^a-z0-9']/g,'')).filter(Boolean);
+          const A=rw(t),B=rw(lastFinal);
+          if(B.length>=3&&A.length>=B.length&&B.every((w,k)=>w===A[k]))add=t.split(/\s+/).filter(w=>w.replace(/[^a-z0-9']/gi,'')).slice(B.length).join(' ');
+          lastFinal=t;
+          if(add)cb.f({text:add});
+        }else interim+=' '+t;
+      }
+      cb.p({text:interim.trim()});
+    };
+    r.onerror=e=>{
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){fatal=true;if(!started&&onErr)onErr({code:'not_granted'})}
+      else if(e.error==='network'||e.error==='audio-capture'||e.error==='language-not-supported'){fatal=true;if(!started&&onErr)onErr({code:e.error})}
+    };
+    r.onend=()=>{
+      if(rec!==r)return;
+      if(want&&!fatal){try{open()}catch(err){want=false;ended()}}
+      else{want=false;ended()}
+    };
+    r.start();
   }
-  // Si llega el progreso sin haberlo pedido a mitad de clase, es el cierre del profesor
-  const fin=hablar&&s.progreso&&clase&&!clase.guardando&&(clase.cerrando||minuto()>=17);
-  if(clase)clase.guardando=false;
-  if(hablar){estado('Toca la cara para contestar.');decir(s.oir)}
-  if(fin)terminar(true);
+  return {
+    onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f},
+    start(){return new Promise((ok,no)=>{want=true;fatal=false;try{open(ok,no)}catch(e){want=false;no({code:'error'})}})},
+    stop(){return new Promise(r=>{want=false;if(!rec){r();return}stopRes=r;try{rec.stop()}catch(e){ended()}})}
+  };
 }
-
-function ponIdioma(l,voz){idioma=l;if(voz)vozIdioma=l;$('bIdioma').textContent=l.toUpperCase();if(clase){clase.idioma=idioma;clase.vozIdioma=vozIdioma;guardar('clase',clase)}estado(voz?(l==='es'?'Micrófono y voz en español.':'Micrófono y voz en inglés.'):(l==='es'?'Micrófono en español.':'Micrófono en inglés.'))}
-// Clase
-async function empezar(){
-  if(!leer('clave','')){estado('Falta la clave de Gemini. Ponla en Ajustes.',true);$('bAjustes').click();return}
-  const m=leer('progreso','').match(/Sesi[oó]n\s+(\d+)/i);
-  const n=Math.max(leer('sesion',0),m?+m[1]:0)+1;
-  clase={sesion:n,inicio:Date.now(),ultimo:Date.now(),contents:[],cerrando:false};idioma='en';vozIdioma='en';$('bIdioma').textContent='EN';
-  $('chat').textContent='';botones();despierto();
-  const prog=leer('progreso','');
-  const ok=await preguntar('[APP] fecha='+hoy()+'; sesion='+n+'\n'+(prog?'PROGRESO:\n'+prog:'PROGRESO: ninguno'));
-  if(!ok){clase=null;guardar('clase',null);botones();soltar()}
+function sentences(text){
+  const out=[];let cur='';
+  for(const w of String(text).split(/\s+/).filter(Boolean)){cur+=(cur?' ':'')+w;if(/[.!?]$/.test(w)&&!/^(Mr|Mrs|Ms|Dr|St)\.$/.test(w)){out.push(cur);cur=''}}
+  if(cur)out.push(cur);return out;
 }
-function botones(){
-  $('bClase').textContent=!clase?'Empezar clase':clase.cerrando?'Salir sin guardar':'Terminar clase';
-  $('bGuardar').hidden=!clase;$('filaTexto').hidden=!clase;pintarTiempo();
+function makeTts(){
+  if(!('speechSynthesis' in window))return null;
+  let cb=()=>{},job=0,speaking=false;
+  const pick=l=>{
+    const vs=speechSynthesis.getVoices(),L=v=>v.lang.replace('_','-');
+    const pref=f=>vs.filter(f).sort((a,b)=>(b.localService?1:0)-(a.localService?1:0))[0];
+    return pref(v=>L(v)===l)||(l==='en-IE'&&pref(v=>L(v)==='en-GB'))||pref(v=>/^en/.test(L(v)))||null;
+  };
+  const idle=()=>{if(speaking){speaking=false;cb({state:'idle'})}};
+  return {
+    onState(f){cb=f},
+    stop(){job++;try{speechSynthesis.cancel()}catch(e){}idle()},
+    speak(text,o){o=o||{};const my=++job;try{speechSynthesis.cancel()}catch(e){}
+      const parts=sentences(text),lang_=o.language||'en-US',v=pick(lang_);
+      return new Promise((res,rej)=>{
+        let k=0;
+        const next=()=>{
+          if(my!==job){res();return}
+          if(k>=parts.length){idle();res();return}
+          const piece=parts[k++],u=new SpeechSynthesisUtterance(piece);
+          u.lang=lang_;if(v)u.voice=v;u.rate=o.rate||1;
+          let done=false;
+          const wd=setTimeout(()=>fin(),piece.length*110/(o.rate||1)+4000);
+          const fin=err=>{if(done)return;done=true;clearTimeout(wd);if(my!==job){res();return}
+            if(err&&err!=='canceled'&&err!=='interrupted'){idle();rej({code:err});return}next()};
+          u.onstart=()=>{if(my===job&&!speaking){speaking=true;cb({state:'speaking'})}};
+          u.onend=()=>fin();
+          u.onerror=e=>fin(e.error||'error');
+          speechSynthesis.speak(u);
+        };
+        next();
+      });
+    }
+  };
 }
-async function enviar(t){
-  t=t.trim();if(!t||!clase||pensando)return;
-  burbuja('yo',t);
-  if(/\b(end class|terminamos)\b/i.test(t)){clase.cerrando=true;botones()}
-  if(/\b(en español|in spanish)\b/i.test(t))ponIdioma('es',true);
-  if(/\b(back to english|en inglés)\b/i.test(t))ponIdioma('en',true);
-  if(/\b(save progress|guarda)\b/i.test(t))clase.guardando=true;
-  await preguntar('[APP] minuto='+minuto()+'\n'+t);
+const GAPI='https://generativelanguage.googleapis.com/v1beta/';
+async function gfetch(url,opts){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000);
+  try{return await fetch(url,Object.assign({},opts,{signal:ac.signal}))}
+  catch(e){throw {code:e&&e.name==='AbortError'?'timeout':navigator.onLine?'network':'offline'}}
+  finally{clearTimeout(to)}
 }
-function terminar(conProgreso){
-  if(!conProgreso)callar();pararMic();pensando=false;
-  clase=null;guardar('clase',null);botones();soltar();
-  estado(conProgreso?'Clase terminada. Progreso guardado.':'Clase terminada sin guardar el progreso.',!conProgreso);
+async function gerr(r){
+  let msg='';try{const j=await r.json();msg=(j&&j.error&&j.error.message)||''}catch(e){}
+  if(r.status===401||r.status===403||/api key/i.test(msg))return {code:'bad_key',msg};
+  if(r.status===429)return {code:'rate_limited',msg};
+  return {code:'http_'+r.status,msg};
 }
-let relojConfirmar=null;
-$('bClase').onclick=async()=>{
-  pararMic();
-  if(!clase){empezar();return}
-  if(pensando)return;
-  if(clase.cerrando||$('bClase').dataset.seguro){
-    if($('bClase').dataset.confirmar){delete $('bClase').dataset.confirmar;delete $('bClase').dataset.seguro;terminar(false);return}
-    $('bClase').dataset.confirmar='1';$('bClase').textContent='¿Salir sin guardar? Toca otra vez';
-    clearTimeout(relojConfirmar);relojConfirmar=setTimeout(()=>{delete $('bClase').dataset.confirmar;botones()},4000);return;
+async function gemList(force){
+  const c=LS.get('rc.model',null);
+  if(!force&&c&&c.key===S.key.slice(-6)&&Array.isArray(c.list)&&c.list.length&&Date.now()-c.t<7*864e5)return c.list;
+  const r=await gfetch(GAPI+'models?pageSize=1000',{headers:{'x-goog-api-key':S.key}});
+  if(!r.ok)throw await gerr(r);
+  const j=await r.json();
+  const ver=n=>{const m=n.match(/gemini-(\d+(?:\.\d+)?)-flash$/);return m?parseFloat(m[1]):-1};
+  const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace(/^models\//,''));
+  let list=ok.filter(n=>ver(n)>0).sort((a,b)=>ver(b)-ver(a));
+  for(const n of ok)if(/flash-latest$/.test(n)&&!list.includes(n))list.push(n);
+  if(!list.length)list=ok.filter(n=>/flash/.test(n)&&!/lite|tts|live|image|audio|embed/.test(n));
+  if(!list.length)throw {code:'no_model'};
+  LS.set('rc.model',{list,t:Date.now(),key:S.key.slice(-6)});
+  return list;
+}
+async function gemModel(force){
+  if(S.model&&S.model.trim())return S.model.trim().replace(/^models\//,'');
+  return (await gemList(force))[0];
+}
+async function gemCall(model,prompt){
+  const r=await gfetch(GAPI+'models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}})});
+  if(!r.ok){const e=await gerr(r);e.status=r.status;throw e}
+  const j=await r.json();
+  const txt=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').trim().replace(/^```(?:json)?\s*|\s*```$/g,'');
+  try{return JSON.parse(txt)}catch(e){throw {code:'bad_json'}}
+}
+const GEM={async json(prompt){
+  if(!S.key)throw {code:'no_key'};
+  if(!navigator.onLine)throw {code:'offline'};
+  if(S.model&&S.model.trim())return gemCall(S.model.trim().replace(/^models\//,''),prompt);
+  let list=await gemList(false),last=null,refreshed=false;
+  for(let i=0;i<Math.min(3,list.length);i++){
+    try{return await gemCall(list[i],prompt)}
+    catch(e){
+      last=e;
+      if(e.status===404&&i===0&&!refreshed){refreshed=true;list=await gemList(true);i=-1;continue}
+      if(e.status===404||e.status===500||e.status===503||e.code==='rate_limited'||e.code==='timeout'){continue}
+      throw e;
+    }
   }
-  clase.cerrando=true;botones();burbuja('yo','end class');
-  const ok=await preguntar('[APP] minuto='+minuto()+'\nend class');
-  if(!ok&&clase){clase.cerrando=false;botones();$('bClase').dataset.seguro='1';estado('No se pudo cerrar con el profesor. Pulsa otra vez «Terminar clase» para salir sin guardar.',true)}
-};
-$('bGuardar').onclick=()=>{pararMic();if(clase&&!pensando){burbuja('yo','save progress');clase.guardando=true;preguntar('[APP] minuto='+minuto()+'\nsave progress')}};
-
-// Micrófono
-const Voz=window.SpeechRecognition||window.webkitSpeechRecognition;
-function pararMic(){if(rec){rec.descartar=true;rec.abort();rec=null;oyendo=false;cara()}}
-function escuchar(){
-  if(!Voz){estado('Este navegador no tiene dictado. Usa Chrome o escribe abajo.',true);return}
-  const r=new Voz();let fin='',medio='';
-  r.lang=idioma==='es'?'es-ES':'en-US';r.descartar=false;r.continuous=false;r.interimResults=true;
-  r.onresult=e=>{fin='';medio='';for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else medio+=x[0].transcript}estado((fin+' '+medio).trim()||'Te escucho…')};
-  r.onerror=e=>{if(e.error==='no-speech'){estado('No te he oído. Toca la cara y habla.');return}if(e.error==='aborted')return;
-    const m={'not-allowed':'Permite el micrófono para EnglishNK.','network':'El dictado necesita internet.','audio-capture':'No encuentro el micrófono.'};estado(m[e.error]||'Error del dictado: '+e.error,true)};
-  r.onend=()=>{if(rec===r){rec=null;oyendo=false}cara();if(r.descartar)return;const t=(fin||medio).trim();if(t)enviar(t)};
-  rec=r;oyendo=true;cara();estado('Te escucho…');
-  try{r.start()}catch(e){rec=null;oyendo=false;cara();estado('No se ha podido abrir el micrófono.',true)}
+  throw last||{code:'no_model'};
+}};
+cap={d:makeDict(),s:S.key?GEM:null,t:makeTts()};
+if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+{const d=cap.d,t=cap.t;
+  if(d){
+    d.onPartial(({text})=>{if(!reading)return;partial=text||'';if(!finishing)live()});
+    d.onFinal(({text})=>{if(!reading)return;if(text){finals.push(text);segs++}partial='';if(!finishing)live()});
+    d.onState(({state})=>{
+      if(state==='listening'&&reading)face('listen','Te escucho. Lee con calma, sin prisa.');
+      else if(state==='idle'&&reading&&!finishing){
+        if(!finals.length&&!partial){reading=false;C.readShow=null;resetReadBtn();face('idle','Se cortó el micrófono antes de oírte. Pulsa «Leer» para seguir.')}
+        else{finishReading(true)}
+      }
+    });
+  }
+  if(t)t.onState(({state})=>{if(state==='speaking'){if(!busy)face('talk')}else if(!reading&&!busy&&$('face').dataset.s==='talk')face('idle',C.phase==='class'?'Ahora tú.':null)});
 }
-$('cara').onclick=()=>{
-  if(!clase){estado('Pulsa «Empezar clase».');return}
-  if(pensando)return;
-  if(oyendo){if(rec)rec.stop();return}
-  callar();escuchar();
-};
-$('bEnviar').onclick=()=>{pararMic();const t=$('texto').value;$('texto').value='';enviar(t)};
-$('bIdioma').onclick=()=>{pararMic();ponIdioma(idioma==='en'?'es':'en')};
-$('texto').onkeydown=e=>{if(e.key==='Enter')$('bEnviar').click()};
-async function despierto(){try{if(navigator.wakeLock&&!bloqueo){bloqueo=await navigator.wakeLock.request('screen');bloqueo.onrelease=()=>bloqueo=null}}catch(e){}}
-function soltar(){if(bloqueo){bloqueo.release().catch(()=>{});bloqueo=null}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMic();callar()}else if(clase){bloqueo=null;despierto()}});
+const keyMsg=(c,m)=>c==='bad_key'?'La clave de Gemini no funciona; revísala en Ajustes.':c==='rate_limited'?'Gemini está saturado o has llegado al límite gratuito; espera un poco o escribe otro modelo en Ajustes.':c==='offline'?'Sin conexión a internet.':c==='timeout'?'Gemini tardó demasiado en responder.':c==='no_model'?'No encontré un modelo Flash disponible con tu clave.':c==='bad_json'?'Gemini respondió en un formato raro.':'No pude conectar con Gemini ('+c+(m?': '+String(m).slice(0,120):'')+').';
+for(const k of['key','model']){const e=$('s-'+k);e.value=S[k]||'';e.addEventListener('change',()=>{S[k]=e.value.trim();save();LS.set('rc.model',null);cap.s=S.key?GEM:null;$('s-keyinfo').textContent=''})}
+$('s-test').addEventListener('click',async()=>{
+  const info=$('s-keyinfo');
+  S.key=$('s-key').value.trim();S.model=$('s-model').value.trim();save();cap.s=S.key?GEM:null;
+  if(!S.key){info.textContent='Primero pega la clave.';return}
+  info.textContent='Probando…';$('s-test').disabled=true;
+  try{LS.set('rc.model',null);const m=await gemModel(true);const r=await GEM.json('Return JSON only: {"ok": true}');info.textContent=r&&r.ok?'Funciona. Modelo: '+m:'Responde, pero de forma rara. Modelo: '+m}
+  catch(e){info.textContent=keyMsg(e&&e.code,e&&e.msg)}
+  $('s-test').disabled=false;
+});
+function updAvail(){ $('manual').classList.toggle('hide',!!cap.d||C.phase!=='class'); }
 
-// Paneles
-document.querySelectorAll('.cerrar').forEach(b=>b.onclick=()=>b.closest('.panel').hidden=true);
-$('bProgreso').onclick=()=>{
-  const p=leer('progreso','');$('verProgreso').textContent=p||'Todavía no hay progreso guardado.';
-  const f=leer('progresoFecha','');$('verFecha').textContent=f?'Guardado el '+new Date(f).toLocaleString('es-ES'):'';
-  $('pProgreso').hidden=false;
-};
-$('bAjustes').onclick=()=>{$('clave').value=leer('clave','');$('modelo').value=leer('modelo',MODELO);$('ritmo').value=leer('ritmo','0.9');cargarVoces();$('pAjustes').hidden=false};
-$('bGrabar').onclick=()=>{guardar('clave',$('clave').value.trim());guardar('modelo',$('modelo').value.trim()||MODELO);guardar('voz',$('voz').value);guardar('ritmo',$('ritmo').value);$('pAjustes').hidden=true;estado('Ajustes guardados.')};
-$('bProbarVoz').onclick=()=>{guardar('voz',$('voz').value);guardar('ritmo',$('ritmo').value);decir('Hi! I am your English teacher. Let us practice together.')};
-$('bExportar').onclick=()=>{
-  const datos={app:'EnglishNK',version:1,exportado:new Date().toISOString(),sesion:leer('sesion',0),progreso:leer('progreso',''),progresoFecha:leer('progresoFecha',''),copias:leer('copias',[])};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,1)],{type:'application/json'}));
-  a.download='EnglishNK_copia_'+hoy()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
-$('bImportar').onclick=()=>{if(clase){estado('Termina la clase antes de importar una copia.',true);$('pAjustes').hidden=true;return}$('archivo').click()};
-$('archivo').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
+// Text rendering
+function source(){const c=C.cur;if(!c)return'';return c.text}
+function refText(){return source().replace(/\s*\/\s*/g,' ').replace(/\s+/g,' ').trim()}
+function renderText(){
+  const c=C.cur; const box=$('text'); box.textContent=''; disp=[];
+  if(!c)return;
+  $('title').textContent=c.title||'Texto';
+  const hard=new Set((c.sounds||[]).map(x=>tok(x.w)[0]).filter(Boolean));
+  let ti=0;
+  for(const part of source().split(/\s+/).filter(Boolean)){
+    if(part==='/'){ if(S.pauses){box.append(el('span','p','/'),' ')} continue }
+    const t=tok(part); const sp=el('span','w',part);
+    if(t.some(x=>hard.has(x)))sp.classList.add('hard');
+    disp.push({sp,from:ti,to:ti+t.length}); ti+=t.length;
+    box.append(sp,' ');
+  }
+  $('text').classList.toggle('hide',!S.show); $('hidden').classList.toggle('hide',!!S.show);
+  const v=$('vocab');v.textContent='';
+  for(const x of c.vocab||[]){const li=el('li');li.append(el('b',null,x.w),' ',el('span','ipa',x.ipa||''),' · ',el('span',null,x.es||''));li.lastChild.lang='es';v.append(li)}
+  const so=$('sounds');so.textContent='';
+  for(const x of c.sounds||[]){const li=el('li');const st=el('span','stress',x.stress||x.w);st.lang='en';li.append(st,': ',x.tip||'');so.append(li)}
+  $('helpCard').classList.remove('hide');
+}
+
+// Alignment (word-level edit distance)
+function align(refToks,hypToks){
+  const n=refToks.length,m=hypToks.length,D=[];
+  for(let i=0;i<=n;i++){D[i]=new Array(m+1);D[i][0]=i}
+  for(let j=0;j<=m;j++)D[0][j]=j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+    const c=refToks[i-1]===hypToks[j-1]?0:1;
+    D[i][j]=Math.min(D[i-1][j-1]+c,D[i-1][j]+1,D[i][j-1]+1);
+  }
+  const ops=[];let i=n,j=m;
+  while(i>0||j>0){
+    if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(refToks[i-1]===hypToks[j-1]?0:1)){ops.push({t:refToks[i-1]===hypToks[j-1]?'ok':'sub',r:refToks[i-1],h:hypToks[j-1],i:i-1});i--;j--}
+    else if(i>0&&D[i][j]===D[i-1][j]+1){ops.push({t:'del',r:refToks[i-1],i:i-1});i--}
+    else{ops.push({t:'ins',h:hypToks[j-1],i:i});j--}
+  }
+  return ops.reverse();
+}
+function live(){
+  const heard=(finals.join(' ')+' '+partial).trim();
+  const rt=tok(curRef());
+  const ops=align(rt,tok(heard));
+  let last=-1;for(const o of ops)if(o.t==='ok')last=Math.max(last,o.i);
+  $('live').textContent=heard?'Te sigo… '+Math.min(100,Math.round((last+1)/Math.max(1,rt.length)*100))+' %':'';
+  for(const d of disp)d.sp.classList.toggle('done',d.to>d.from&&d.to-1<=last);
+}
+
+// Lesson flow
+async function newText(){
+  if(busy)return;
+  stopVoices();
+  busy=true; face('think','Preparo un texto para ti…');
+  $('read').disabled=true;$('listen').disabled=true;$('next').disabled=true;$('again').disabled=true;
+  let t=null;
+  if(cap.s){
+    const topicKey=S.topic==='mix'?Object.keys(TOPICS)[C.count%5]:S.topic;
+    const rec=topErrs(8).map(x=>x[0]).join(', ');
+    const prompt=`You write reading-aloud practice texts for a Spanish-speaking adult preparing the Cambridge B1 Preliminary exam (level ${S.level}). Reference accent: ${ipaAcc()} English.
+Write ONE paragraph of 60-90 words about: ${TOPICS[topicKey]}.
+${S.level==='B1'?'Strict B1: short and medium sentences, present simple and continuous, past simple, present perfect, future (will / going to), zero and first conditionals, frequent vocabulary, 2-3 useful new words.':S.level==='B1+'?'Upper B1 moving to B2: mostly B1 grammar plus one or two B2 structures (second conditional, passive, relative clauses), 3 useful new words.':'B2: varied sentence length, passive, second/third conditionals, relative clauses, linking words, 3-4 useful new words.'}
+Include words that are hard for Spanish speakers (th, v/b, short/long vowels, -ed endings, initial s+consonant, silent letters).
+${rec?'The learner often gets these words wrong; reuse 1-3 of them naturally if possible: '+rec+'.':''}
+Avoid these titles: ${H.titles.slice(-10).join('; ')||'none'}.
+Mark natural pause points inside the paragraph with " / " (space slash space). Do not use any other markup.
+Return JSON only:
+{"title": "short English title", "text": "the paragraph with / pause marks", "vocab": [{"w": "word", "ipa": "${ipaAcc()} IPA between slashes", "es": "Spanish translation"}] (3-5 items), "sounds": [{"w": "word as it appears in the text", "stress": "syllables with the stressed one in CAPITALS, e.g. de-LI-cious", "tip": "one concrete physical tip in Spanish (tongue, lips, teeth), max 25 words"}] (2-3 items)}`;
+    try{
+      const r=await cap.s.json(prompt,{modelTier:'default'});
+      const wc=r&&typeof r.text==='string'?tok(r.text.replace(/\//g,' ')).length:0;
+      if(wc>=55&&wc<=100&&Array.isArray(r.sounds)&&r.sounds.filter(x=>x&&x.w).length>=2)t=r;
+      else $('meta').textContent='El texto generado no cumplía el formato; uso uno de reserva.';
+    }catch(e){
+      const c=e&&e.code;
+      $('meta').textContent=keyMsg(c,e&&e.msg)+' Uso un texto de reserva.';
+    }
+  }
+  if(!t){t=FALLBACK[C.count%FALLBACK.length];}
+  else $('meta').textContent='';
+  C.chunk=0;C.played=[];
+  C.cur={title:String(t.title||'Text'),text:String(t.text),vocab:Array.isArray(t.vocab)?t.vocab.filter(x=>x&&x.w&&x.es).slice(0,5):[],sounds:Array.isArray(t.sounds)?t.sounds.filter(x=>x&&x.w).slice(0,3):[]};
+  C.count++; H.titles.push(C.cur.title);H.titles=H.titles.slice(-20);saveH();
+  renderText(); $('live').textContent='';
+  busy=false;
+  $('read').disabled=false;$('listen').disabled=false;$('next').disabled=false;$('again').disabled=false;
+  $('again').classList.add('hide');$('next').classList.add('hide');
+  face('idle',S.show?'Aquí tienes el texto. Si quieres, escúchalo primero.':'Pulsa «Escuchar modelo» y repite lo que oigas.');
+}
+
+$('start').addEventListener('click',async()=>{
+  if(busy)return; $('start').disabled=true;
+  C={phase:'class',start:Date.now(),lastFb:Date.now(),cur:null,attempts:[],pending:[],feedbacks:[],count:H.texts};
+  $('intro').classList.add('hide');$('body').classList.remove('hide');$('fbList').textContent='';$('fbWrap').classList.add('hide');
+  updAvail();
+  await newText();
+});
+$('next').addEventListener('click',()=>{ if(!busy&&!reading&&C.phase==='class')newText() });
+$('again').addEventListener('click',()=>{ if(busy||reading)return; stopVoices(); C.played=[]; C.chunk=0; $('again').classList.add('hide');$('next').classList.add('hide');for(const d of disp)d.sp.classList.remove('done');$('live').textContent='';face('idle','Otra vez. Ahora con más calma todavía.') });
+
+$('read').addEventListener('click',()=>{
+  if(reading){stopReading();return}
+  if(!C.cur||busy||C.phase!=='class')return;
+  if(!cap.d){$('manual').classList.remove('hide');$('manualTxt').focus();return}
+  if(!S.show&&!(C.played&&C.played.length)){face('idle','Primero pulsa «Escuchar modelo» y luego repite la frase.');return}
+  finals=[];partial='';segs=0;C.readShow=!!S.show;
+  stopVoices();
+  let p;
+  try{p=cap.d.start()}catch(e){p=Promise.reject(e)}
+  reading=true;finishing=false;readStart=Date.now();
+  for(const d of disp)d.sp.classList.remove('done');
+  $('read').textContent='He terminado';$('read').classList.add('on');
+  $('listen').disabled=true;$('next').disabled=true;$('again').disabled=true;
+  face('listen','Te escucho. Lee con calma, sin prisa.');
+  Promise.resolve(p).catch(e=>{
+    const c=(e&&(e.code||e.message))||'error';
+    if(c==='network'){reading=false;C.readShow=null;resetReadBtn();face('idle','El reconocimiento de voz necesita internet.');return}
+    reading=false;C.readShow=null;resetReadBtn();
+    if(c==='not_granted'){$('manual').classList.remove('hide')}
+    face('idle',c==='not_granted'?'Sin permiso de micrófono. Actívalo en los ajustes del navegador o pega tu lectura abajo.':c==='dismissed'?'No diste permiso al micrófono. Pulsa «Leer» otra vez cuando quieras.':'No pude abrir el micrófono ('+c+').');
+  });
+});
+async function stopReading(){
+  if(!reading||finishing)return;
+  finishing=true;
+  try{await Promise.race([cap.d.stop(),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+  finishReading(false);
+}
+function resetReadBtn(){$('read').textContent='Leer en voz alta';$('read').classList.remove('on');$('listen').disabled=false;$('next').disabled=false;$('again').disabled=false}
+function finishReading(cut){
+  if(!reading)return;
+  reading=false;finishing=false;resetReadBtn();
+  const said=(finals.join(' ')+' '+partial).trim();
+  finals=[];partial='';
+  record(said,(Date.now()-readStart)/1000,segs,cut);
+}
+$('manualGo').addEventListener('click',()=>{
+  const v=$('manualTxt').value.trim(); if(!v||!C.cur||busy||reading)return;
+  C.readShow=null; if(record(v,0,0)!==false)$('manualTxt').value='';
+});
+
+function record(said,secs,parts,cut){
+  if(!said){C.readShow=null;face('idle','No te he oído. ¿Probamos otra vez? Acerca un poco el micrófono.');return}
+  const shown=C.readShow!=null?C.readShow:S.show;
+  if(!shown&&(!C.played||!C.played.length)){C.readShow=null;face('idle','Primero pulsa «Escuchar modelo» y luego repite la frase.');return false}
+  const ref=curRef();C.played=[];C.readShow=null;
+  let ops=align(tok(ref),tok(said));
+  if(cut){let k=ops.length;while(k>0&&ops[k-1].t==='del')k--;ops=ops.slice(0,k)}
+  const diffs=ops.filter(o=>o.t!=='ok').map(o=>{
+    const neg=(o.r&&NEG.has(o.r))||(o.h&&NEG.has(o.h));
+    return {type:neg?'meaning':o.t,expected:o.r||'',said:o.h||''};
+  });
+  const words=tok(ref).length;
+  C.attempts.push({title:C.cur.title,cut:!!cut,ref,said,diffs,secs:Math.round(secs),parts,wpm:secs>5?Math.round(words/(secs/60)):null});
+  C.pending.push(C.attempts.length-1);
+  if(!C.cur.counted){H.texts++;C.cur.counted=true}
+  if(!cut)for(const d of diffs)if(d.expected&&(NEG.has(d.expected)||(!STOP.has(d.expected)&&d.expected.length>2))){const k=d.expected;H.errs[k]=(H.errs[k]||0)+1}
+  saveH();renderHist();
+  for(const d of disp)d.sp.classList.add('done');
+  $('live').textContent='';
+  $('again').classList.remove('hide');$('next').classList.remove('hide');
+  $('meta').textContent=(cut?'El micrófono se cortó antes del final; lo tendré en cuenta. ':'')+(secs>5?'Lectura guardada · '+Math.round(secs)+' s':'Lectura guardada')+' · '+C.pending.length+' pendiente(s) de feedback';
+  face('happy',S.fb==='end'?'¡Guardado! El feedback te lo doy al acabar la clase.':'¡Guardado! Sigue; el feedback llega cada '+S.fb+' minutos.');
+  checkTime();
+}
+
+function topErrs(n){return Object.entries(H.errs).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+
+function checkTime(){
+  if(C.phase!=='class')return;
+  const el_=Date.now()-C.start, dur=Number(S.dur)*60000;
+  $('timer').textContent=fmt(dur-el_);
+  if(reading||busy)return;
+  if(el_>=dur||C.endReq){endClass();return}
+  if(S.fb!=='end'&&C.pending.length&&$('face').dataset.s!=='talk'&&Date.now()-C.lastFb>=Number(S.fb)*60000)feedback(false);
+}
+setInterval(checkTime,1000);
+
+$('end').addEventListener('click',async()=>{ if(C.phase!=='class')return; C.endReq=true; if(reading){await stopReading()} checkTime() });
+function endClass(){
+  if(C.phase!=='class')return;
+  stopVoices();
+  C.phase='ended';$('timer').textContent='00:00';
+  $('read').disabled=true;$('listen').disabled=true;$('next').classList.add('hide');$('again').classList.add('hide');$('end').disabled=true;
+  if(C.pending.length)feedback(true).then(afterEnd);else{face('happy',C.feedbacks.length?'Clase terminada. Tu feedback está abajo.':'Clase terminada. Hoy no hubo lecturas que corregir.');afterEnd()}
+}
+function afterEnd(){
+  $('intro').classList.remove('hide');$('start').disabled=false;$('start').textContent='Empezar otra clase';
+  $('body').classList.add('hide');$('helpCard').classList.add('hide');$('end').disabled=false;$('read').disabled=false;$('listen').disabled=false;updAvail();
+}
+
+async function feedback(final){
+  if(busy)return; busy=true;
+  $('read').disabled=true;$('next').disabled=true;$('again').disabled=true;$('listen').disabled=true;
+  if(cap.t)try{cap.t.stop()}catch(e){}
+  face('think',final?'Clase terminada. Estoy preparando tu feedback…':'Hago una pausa para darte feedback…');
+  const items=C.pending.map(i=>C.attempts[i]);
+  const blockN=Math.floor(H.texts/5), wantSummary=blockN>H.summaries;
+  let fb=null,note='';
+  if(cap.s){
+    const data=items.map((a,k)=>`READING ${k+1} — "${a.title}"
+Original: ${a.ref}
+Transcript: ${a.said}${a.cut?'\n(The microphone stopped by itself before the end: missing words at the end are probably not his fault.)':''}
+Automatic word differences (expected -> said): ${a.diffs.length?a.diffs.map(d=>`[${d.type}] ${d.expected||'∅'} -> ${d.said||'∅'}`).join('; '):'none'}
+Transcript segments (more segments can mean more pauses): ${a.parts||'unknown'}; reading time: ${a.secs||'unknown'} s; words per minute: ${a.wpm||'unknown'}`).join('\n\n');
+    const prompt=`You are a kind but demanding English teacher preparing a Spanish-speaking adult for the Cambridge B1 Preliminary exam, aiming towards B2. Reference accent: ${ipaAcc()}. The learner says he has a poor ear and feels embarrassed speaking, so be warm and concrete, never mocking.
+He read these texts aloud. You only have the automatic speech-to-text transcript, not the audio. A changed word may be his pronunciation or a dictation error: say which is more likely and never invent errors you cannot see. You cannot judge accent or intonation with certainty; say so only where relevant.
+${data}
+${wantSummary?`Also, he has now read ${H.texts} texts in total. His most frequent problem words so far: ${topErrs(10).map(([w,c])=>w+' ('+c+')').join(', ')||'none'}. Write a short summary of recurring errors and a plan for the next sessions (B1 -> B2).`:''}
+Give feedback using simple English (B1) and Spanish only to explain difficult points. Priorities: first errors that change the meaning (e.g. a missing or added "not"), then substituted or omitted words, then fluency (pauses that break sense groups).
+Return JSON only:
+{"good": "what he did well, brief and specific", "errors": [{"expected": "word or phrase in the text", "said": "what the transcript shows", "kind": "meaning|substitution|omission|addition|fluency", "likely": "pronunciation|dictation|reading", "how": "how to fix and practise it, concrete (tongue, lips, stress), max 40 words"}] (maximum 4), "rhythm": "rhythm, stress and sense groups advice", "exercise": "one mini drill: minimal pairs, a phrase to repeat 3 times, or a tongue twister", "tip": "one grammar or vocabulary tip related to the texts${S.accent==='American'?', mention American vs British usage if useful':''}", "summary": "${wantSummary?'recurring errors summary and plan':''}", "spoken": "2-3 short encouraging sentences in simple English that summarise the feedback, to be read aloud, max 350 characters"}`;
+    try{fb=await cap.s.json(prompt,{modelTier:'default'})}
+    catch(e){note=keyMsg(e&&e.code,e&&e.msg)+' Te doy un feedback automático básico.'}
+  }
+  if(!fb||typeof fb!=='object'||Array.isArray(fb))fb=localFb(items);
+  if(wantSummary&&fb.summary)H.summaries=blockN;
+  saveH();
+  fb._n=items.length;fb._final=!!final;C.feedbacks.push(fb);C.pending=[];C.lastFb=Date.now();
+  try{renderFb(fb,items,final,note)}catch(e){try{renderFb(localFb(items),items,final,'No pude mostrar el feedback de Gemini; te dejo el automático.')}catch(e2){}}
+  busy=false;
+  if(C.phase==='class'){$('read').disabled=false;$('next').disabled=false;$('again').disabled=false;$('listen').disabled=false}
+  face('happy',final?'¡Buen trabajo hoy! Mira tu feedback abajo.':'Feedback listo abajo. Seguimos cuando quieras.');
+  if(S.speak&&cap.t&&fb.spoken){cap.t.speak(String(fb.spoken).slice(0,2000),{language:lang(),rate:Number(S.rate)}).catch(()=>{})}
+}
+function localFb(items){
+  const all=items.flatMap(a=>a.diffs);
+  const order={meaning:0,sub:1,del:2,ins:3};
+  const errs=all.sort((a,b)=>order[a.type]-order[b.type]).slice(0,4).map(d=>({expected:d.expected,said:d.said,kind:{meaning:'meaning',sub:'substitution',del:'omission',ins:'addition'}[d.type],likely:'',how:d.type==='meaning'?'Esto cambia el sentido: vuelve a leer la frase despacio.':d.type==='del'?'Te la saltaste: léela marcándola con el dedo.':'Repite la palabra sola 3 veces y luego dentro de la frase.'}));
+  return {good:all.length?'Terminaste la lectura completa. Eso ya es un avance.':'El dictado entendió todas las palabras. ¡Muy bien!',errors:errs,rhythm:'',exercise:errs.length?'Repite 3 veces: '+errs.map(e=>e.expected).filter(Boolean).join(', '):'',tip:'',summary:'',spoken:all.length?'Good job. Let us practise a few words again.':'Great job. Every word was clear.'};
+}
+function renderFb(fb,items,final,note,quiet){
+  $('fbWrap').classList.remove('hide');
+  const box=el('article','fb');
+  const head=el('h3',null,(final?'Feedback final':'Feedback parcial')+' · '+(items.length||fb._n||0)+' lectura(s) · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+  box.append(head);
+  if(note)box.append(el('p','note',note));
+  if(fb.good){box.append(el('h3',null,'Lo que hiciste bien'),el('p','good',String(fb.good)))}
+  const errs=Array.isArray(fb.errors)?fb.errors.filter(e=>e&&typeof e==='object').slice(0,4):[];
+  box.append(el('h3',null,'Para mejorar'));
+  if(!errs.length)box.append(el('p',null,'No veo errores en la transcripción.'));
+  for(const e of errs){
+    const d=el('div','err');const p=el('p');
+    const ex=el('b',null,String(e.expected||'∅'));ex.lang='en';
+    const sd=el('span',null,String(e.said||'∅'));sd.lang='en';
+    p.append('Texto: ',ex,' → dijiste: ',sd);
+    if(e.kind){const k=String(e.kind);const names={meaning:'cambia el sentido',substitution:'sustitución',omission:'omitida',addition:'añadida',fluency:'fluidez'};p.append(el('span','tag'+(k==='meaning'?' meaning':''),names[k]||k))}
+    if(e.likely){const names={pronunciation:'probable pronunciación',dictation:'probable error del dictado',reading:'probable lectura'};p.append(el('span','tag',names[e.likely]||String(e.likely)))}
+    d.append(p);if(e.how)d.append(el('p',null,String(e.how)));box.append(d);
+  }
+  if(fb.rhythm)box.append(el('h3',null,'Ritmo y acentuación'),el('p',null,String(fb.rhythm)));
+  if(fb.exercise)box.append(el('h3',null,'Mini ejercicio'),el('p',null,String(fb.exercise)));
+  if(fb.tip)box.append(el('h3',null,'Gramática y vocabulario'),el('p',null,String(fb.tip)));
+  if(fb.summary)box.append(el('h3',null,'Resumen de errores recurrentes y plan'),el('p',null,String(fb.summary)));
+  $('fbList').prepend(box);
+  if(!quiet)box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function chunks(){
+  const out=[];
+  for(const seg of source().split(/\s*\/\s*/)){
+    let cur='';
+    for(const w of seg.split(/\s+/).filter(Boolean)){
+      cur+=(cur?' ':'')+w;
+      if(/[.!?]$/.test(w)&&!/^(Mr|Mrs|Ms|Dr|St)\.$/.test(w)){out.push(cur);cur=''}
+    }
+    if(cur)out.push(cur);
+  }
+  return out;
+}
+$('listen').addEventListener('click',()=>{
+  if(!C.cur||reading||busy)return;
+  let txt=refText(),msg='Escucha cómo suena.';
+  if(!S.show){
+    const ch=chunks(); if(!C.played)C.played=[];
+    let i;
+    if(C.played.length)i=C.played[C.played.length-1];
+    else{ if(C.chunk==null||C.chunk>=ch.length)C.chunk=0; i=C.chunk; C.played.push(i); C.chunk++ }
+    txt=ch[i]; msg='Frase '+(i+1)+' de '+ch.length+'. Escucha y repítela.';
+  }
+  stopVoices();
+  if(cap.t){face('talk',msg);cap.t.speak(txt,{language:lang(),rate:Number(S.rate)}).catch(e=>{if(!reading&&!busy)face('idle',e&&e.code==='rate_limited'?'La voz está saturada; prueba en un momento.':'No pude reproducir la voz.')});return}
   try{
-    const d=JSON.parse(await f.text());
-    if(d.app!=='EnglishNK'||typeof d.progreso!=='string')throw new Error();
-    guardar('sesion',+d.sesion||0);guardar('progreso',d.progreso);guardar('progresoFecha',d.progresoFecha||'');guardar('copias',Array.isArray(d.copias)?d.copias:[]);
-    estado('Copia importada.');$('pAjustes').hidden=true;
-  }catch(err){estado('Ese archivo no es una copia de EnglishNK.',true)}
-};
-function seguro(b,texto,accion){if(b.dataset.seguro){delete b.dataset.seguro;b.textContent=texto;accion();return}b.dataset.seguro='1';b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.seguro;b.textContent=texto},4000)}
-$('bBorrar').onclick=()=>clase?(estado('Termina la clase antes de borrar el progreso.',true),$('pAjustes').hidden=true):seguro($('bBorrar'),'Borrar todo el progreso',()=>{['sesion','progreso','progresoFecha','copias','clase'].forEach(k=>localStorage.removeItem(K+k));botones();$('chat').textContent='';estado('Progreso borrado.')});
-
-// Instalación
-let oferta=null;
-const instalada=()=>matchMedia('(display-mode: standalone)').matches;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();oferta=e;$('bInstalar').hidden=instalada()});
-window.addEventListener('appinstalled',()=>{oferta=null;$('bInstalar').hidden=true});
-$('bInstalar').onclick=()=>{if(oferta){const o=oferta;oferta=null;$('bInstalar').hidden=true;o.prompt()}};
-
-// Arranque: si había una clase a medias (menos de 3 horas), se recupera
-botones();
-if(clase){
-  let quitado=false;
-  while(clase.contents.length&&clase.contents[clase.contents.length-1].role==='user'){clase.contents.pop();quitado=true}
-  if(quitado){clase.cerrando=false;clase.guardando=false;clase.aviso=true}
-  if(!clase.contents.length){clase=null;guardar('clase',null);botones()}
+    const u=new SpeechSynthesisUtterance(txt);u.lang=lang();u.rate=Number(S.rate);
+    u.onstart=()=>face('talk',msg);u.onend=()=>{if(!reading&&!busy)face('idle','Ahora tú.')};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){face('idle','Este navegador no puede leer el texto en voz alta.')}
+});
+function curRef(){
+  const show=reading||C.readShow!=null?(C.readShow!=null?C.readShow:S.show):S.show;
+  if(show||!C.played||!C.played.length)return refText();
+  const ch=chunks();return C.played.map(i=>ch[i]||'').join(' ').replace(/\s+/g,' ').trim();
 }
-if(clase){idioma=clase.idioma||'en';vozIdioma=clase.vozIdioma||'en';$('bIdioma').textContent=idioma.toUpperCase();guardar('clase',clase);for(const c of clase.contents){const t=c.parts.map(p=>p.text).join('');if(c.role==='model')mostrar(t,false);else if(!t.startsWith('[APP] fecha='))burbuja('yo',t.replace(/^\[APP\][^\n]*\n/,''))}estado(clase.aviso?'Clase recuperada. Tu último mensaje no llegó al profesor: repítelo.':'Clase recuperada. Toca la cara para seguir.');delete clase.aviso;botones();despierto()}
-else estado(leer('clave','')?'Pulsa «Empezar clase».':'Primero pon tu clave de Gemini en Ajustes.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// History
+function renderHist(){
+  const top=topErrs(8),box=$('histBars');box.textContent='';
+  $('histInfo').textContent=H.texts?'Textos leídos en total: '+H.texts+'. Palabras que más se te cambian u olvidan según el dictado:':'Aún no hay lecturas guardadas.';
+  const max=top.length?top[0][1]:1;
+  for(const [w,c] of top){const r=el('div','bar');const l=el('span',null,w);l.lang='en';const b=el('span');const i=el('i');i.style.width=(c/max*100)+'%';b.append(i);r.append(l,b,el('span',null,String(c)));box.append(r)}
+}
+$('histReset').addEventListener('click',()=>{H.texts=0;H.errs={};H.titles=[];H.summaries=0;saveH();renderHist()});
+renderHist();
+
+// Service worker (offline app shell)
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+updAvail();
+}
 </script>
 </body>
 </html>
