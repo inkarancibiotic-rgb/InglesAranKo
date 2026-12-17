@@ -1,41 +1,34 @@
-# B1 Reading Coach
+# EnglishNK
 
-Profesor de inglés (PWA) para preparar el B1 Preliminary y avanzar hacia B2. Te pone un párrafo, te escucha mientras lo lees en voz alta, compara palabra por palabra sin interrumpirte y te da el feedback al final de la clase o cada 5, 10 o 15 minutos. Los textos y el feedback los genera Gemini con tu propia clave.
+Profesor personal de inglés americano por voz para preparar el B1 Preliminary. Es una PWA que se instala en el móvil y usa tu clave de Gemini.
 
 ## Archivos
+- `index.html`: la app completa, con el prompt del profesor incluido.
+- `prompt_profesor.md`: copia del prompt para leerlo o editarlo. La app no lo lee; si lo cambias, hay que volver a meterlo en `index.html`.
+- `sw.js`: permite instalarla y abrirla sin conexión (para la clase hace falta internet).
+- `manifest.json` e iconos `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
 
-```
-index.html             la app
-manifest.webmanifest   datos para instalarla como app
-sw.js                  service worker (funciona sin conexión la parte local)
-icons/                 iconos de la app
-```
+## Subir a GitHub
+1. En github.com: **+ → New repository**, nombre `EnglishNK`, **Public**, **Create repository**.
+2. **uploading an existing file**: arrastra todos los archivos sueltos (no la carpeta) y pulsa **Commit changes**.
+3. **Settings → Pages**: en *Branch* elige `main` y `/ (root)`, **Save**.
+4. Espera 1-2 minutos y abre en Chrome del móvil: `https://inkarancibiotic-rgb.github.io/EnglishNK/`
+5. Pulsa **Instalar EnglishNK** (o menú ⋮ → **Instalar aplicación**).
 
-## Publicarla en GitHub Pages
+## Primer uso
+1. **Ajustes**: pega tu clave de Gemini, elige una voz en inglés de EE. UU. y la velocidad. Pulsa **Probar voz** y **Guardar ajustes**.
+2. **Empezar clase**. El profesor te pregunta si empiezas el curso.
+3. Toca la cara para hablar. Cuando termines de hablar, se envía solo. También puedes escribir abajo.
+4. La línea amarilla **YOUR ANSWER** es una respuesta que puedes leer en voz alta. Di «stop suggestions» para quitarla.
+5. **Terminar clase** (o di «end class»): el profesor se despide y guarda el progreso. **Guardar** lo guarda a mitad de clase.
 
-1. En GitHub, crea un repositorio nuevo (por ejemplo `b1-coach`). Debe ser público: con una cuenta gratuita, GitHub Pages solo publica repositorios públicos. Tu clave de Gemini no va en el repositorio, así que no queda expuesta.
-2. Pulsa **Add file → Upload files**, arrastra todo el contenido de esta carpeta (incluida la carpeta `icons`) y pulsa **Commit changes**.
-3. Ve a **Settings → Pages**. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
-4. En uno o dos minutos tendrás la dirección: `https://TU-USUARIO.github.io/b1-coach/`.
+## Memoria y copia de seguridad
+- El progreso del curso (sesiones, vocabulario, errores, temario pendiente, informes) se guarda solo en este móvil.
+- Si borras los datos de Chrome o desinstalas la app, se pierde. Usa **Ajustes → Descargar copia** cada semana y guarda el archivo.
+- Para recuperarlo: **Ajustes → Importar copia**.
+- Si cierras la app a mitad de clase, la clase se recupera durante 3 horas.
 
-## Instalarla
-
-- **Android (Chrome):** abre la dirección, menú ⋮ → **Instalar aplicación** (o «Añadir a pantalla de inicio»).
-- **Ordenador (Chrome o Edge):** abre la dirección y pulsa el icono de instalar en la barra de direcciones.
-
-## Clave de Gemini
-
-1. Entra en Google AI Studio (aistudio.google.com) y crea una clave en **Get API key**.
-2. En la app: **Ajustes → Clave de API de Gemini**, pégala y pulsa **Probar clave**.
-
-La clave se guarda solo en tu dispositivo (no está en GitHub). Si dejas vacío el campo «Modelo», la app elige sola el modelo Flash más reciente disponible para tu clave; si un día falla o te dice que has llegado al límite, escribe ahí el nombre de otro modelo de la lista de Google AI Studio.
-
-## Limitaciones
-
-- El reconocimiento de voz es el del navegador: funciona bien en Chrome (Android y ordenador) y necesita internet. En iPhone es menos fiable.
-- La app analiza la transcripción, no el audio: detecta palabras cambiadas, omitidas o añadidas, pero no puede juzgar con certeza tu acento ni tu entonación.
-- La voz modelo es la del sistema. Con el acento «Irlandés» usa una voz en-IE si el dispositivo la tiene; si no, una británica.
-
-## Actualizar
-
-Sube los archivos nuevos al repositorio. La app carga la versión nueva de `index.html` la siguiente vez que la abras con conexión (GitHub puede tardar unos minutos en publicarla). Si cambias `sw.js`, `manifest.webmanifest` o los iconos, sube también el número de `CACHE` en `sw.js` (por ejemplo `b1coach-v2`).
+## Avisos
+- La clave de Gemini se guarda solo en el móvil y no va en GitHub.
+- Si no hay voz en inglés, instálala en el móvil: Ajustes → Administración general → Texto a voz [NO VERIFICADO: la ruta exacta cambia según el modelo].
+- El dictado y las respuestas pasan por Google. No digas datos reales de pacientes.
