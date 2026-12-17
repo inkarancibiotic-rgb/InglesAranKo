@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>EnglishNK</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1420;color:#eef2f6;font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:12px 14px 96px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9fb0c2;margin-bottom:8px}
+.marca{display:flex;align-items:center;gap:8px;color:#eef2f6;font-size:17px}.marca img{width:30px;height:30px;border-radius:8px}.marca small{color:#9fb0c2;font-size:12px}
+#luz{display:none;color:#fff}#luz::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a5f;margin-right:6px}
+.oyendo #luz{display:inline}
+#cara{display:block;width:100%;max-width:230px;margin:0 auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cara svg{width:100%;height:auto;display:block}
+.boca-h,.boca-p{display:none}.hablando .boca-n{display:none}.hablando .boca-h{display:inline;animation:habla .35s infinite alternate}
+.pensando .boca-n{display:none}.pensando .boca-p{display:inline}
+@keyframes habla{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.boca-h{transform-origin:190px 190px;transform-box:view-box}
+#estado{text-align:center;min-height:24px;margin:6px 0;color:#cfe8ff}#estado.error{color:#ff9a9d}
+#tiempo{text-align:center;color:#9fb0c2;font-size:13px;min-height:18px}
+#chat{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.m{border-radius:12px;padding:9px 11px;white-space:pre-wrap;max-width:92%}
+.prof{background:#152a40;align-self:flex-start}.yo{background:#24543e;align-self:flex-end}
+.sug{background:#3a2f12;border:1px solid #c9a34a;align-self:flex-start;color:#ffe7a8}
+.oculto{background:#1b2c42;align-self:flex-start;color:#9fb0c2;font-style:italic}
+.aviso{align-self:center;color:#9fb0c2;font-size:13px}
+.fila{display:flex;gap:8px;margin-top:10px}.fila input{flex:1;margin:0}
+button.b{background:#1b2c42;color:#eef2f6;border:1px solid #34506f;border-radius:10px;padding:10px 14px;font:inherit}
+button.p{background:#146c68;border-color:#1d8f89}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#0b1420;border-top:1px solid #26384d}
+.panel{position:fixed;inset:0;background:#0b1420;overflow:auto;padding:14px 14px 40px;z-index:2}
+.panel>div{max-width:520px;margin:0 auto}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #34506f;background:#121f30;color:#eef2f6;font:inherit;margin:4px 0 12px}
+.texto{white-space:pre-wrap;background:#121f30;border-radius:10px;padding:10px;font-size:14px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+h2{font-size:15px;font-weight:500;color:#f2c14e;margin:16px 0 6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><span class="marca"><img src="icon-192.png" alt="">EnglishNK <small>v1</small></span><span id="luz">Te escucho</span></header>
+<button id="cara" aria-label="Tocar para hablar">
+<svg viewBox="70 0 240 290" xmlns="http://www.w3.org/2000/svg">
+<rect x="70" y="0" width="240" height="290" rx="16" fill="#12243a"/>
+<path d="M88 290 Q92 232 190 222 Q288 232 292 290Z" fill="#2f6b4f"/>
+<path d="M150 228 Q190 262 230 228" fill="none" stroke="#24543e" stroke-width="10"/>
+<g stroke="#24543e" stroke-width="3" opacity=".7"><path d="M120 262v26M150 256v32M230 256v32M260 262v26"/></g>
+<rect x="170" y="190" width="40" height="40" fill="#e3a98a"/>
+<ellipse cx="128" cy="130" rx="10" ry="16" fill="#e3a98a"/><ellipse cx="252" cy="130" rx="10" ry="16" fill="#e3a98a"/>
+<path d="M130 110 Q130 52 190 52 Q250 52 250 110 L250 148 Q246 210 190 216 Q134 210 130 148Z" fill="#f0bfa0"/>
+<path d="M126 116 Q120 40 192 38 Q262 40 254 116 Q250 90 240 80 Q226 70 210 76 Q196 64 178 72 Q160 66 146 78 Q132 90 126 116Z" fill="#b5522c"/>
+<path d="M150 50 Q176 38 204 44 Q190 50 176 60Z" fill="#c8673b"/>
+<path d="M132 150 Q140 196 190 212 Q240 196 248 150 Q236 178 190 184 Q144 178 132 150Z" fill="#b5522c"/>
+<g fill="#c97a5c"><circle cx="150" cy="150" r="2"/><circle cx="158" cy="155" r="2"/><circle cx="146" cy="158" r="2"/><circle cx="222" cy="150" r="2"/><circle cx="230" cy="155" r="2"/><circle cx="234" cy="148" r="2"/></g>
+<path d="M150 116 Q162 110 176 116 M204 116 Q218 110 230 116" fill="none" stroke="#9a4524" stroke-width="5" stroke-linecap="round"/>
+<g fill="#24323f"><ellipse cx="162" cy="133" rx="6" ry="6"/><ellipse cx="218" cy="133" rx="6" ry="6"/></g>
+<path d="M190 138 L184 162 Q190 166 196 162" fill="none" stroke="#c98a6a" stroke-width="3" stroke-linecap="round"/>
+<path class="boca-n" d="M174 186 Q190 196 206 186" fill="none" stroke="#7a2e1a" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse class="boca-h" cx="190" cy="190" rx="12" ry="7" fill="#7a2e1a"/>
+<path class="boca-p" d="M180 190 L200 190" fill="none" stroke="#7a2e1a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+</button>
+<div id="estado" role="status"></div>
+<div id="tiempo"></div>
+<button class="b p" id="bInstalar" hidden style="display:block;margin:8px auto">Instalar EnglishNK</button>
+<section id="chat" aria-live="polite"></section>
+<div class="fila" id="filaTexto" hidden><input id="texto" placeholder="O escribe aquí" autocomplete="off"><button class="b" id="bEnviar">Enviar</button><button class="b" id="bIdioma" aria-label="Idioma del micrófono">EN</button></div>
+</main>
+<nav>
+<button class="b p" id="bClase">Empezar clase</button>
+<button class="b" id="bGuardar" hidden>Guardar</button>
+<button class="b" id="bProgreso">Progreso</button>
+<button class="b" id="bAjustes">Ajustes</button>
+</nav>
+<div class="panel" id="pProgreso" hidden><div>
+<button class="b cerrar">Volver</button>
+<h2>Progreso guardado</h2>
+<div class="texto" id="verProgreso"></div>
+<p id="verFecha" style="color:#9fb0c2;font-size:13px"></p>
+</div></div>
+<div class="panel" id="pAjustes" hidden><div>
+<button class="b cerrar">Volver</button>
+<h2>Gemini</h2>
+<label for="clave">Clave de Gemini (se guarda solo en este móvil)</label><input id="clave" type="password" autocomplete="off">
+<label for="modelo">Modelo</label><input id="modelo" autocomplete="off">
+<h2>Voz</h2>
+<label for="voz">Voz en inglés</label><select id="voz"></select>
+<label for="ritmo">Velocidad</label><select id="ritmo"><option value="0.8">Lenta</option><option value="0.9">Algo lenta</option><option value="1">Normal</option></select>
+<div class="acciones"><button class="b" id="bProbarVoz">Probar voz</button><button class="b p" id="bGrabar">Guardar ajustes</button></div>
+<h2>Copia de seguridad</h2>
+<p style="font-size:14px">El progreso del curso solo está en este móvil. Descarga una copia de vez en cuando.</p>
+<div class="acciones"><button class="b" id="bExportar">Descargar copia</button><button class="b" id="bImportar">Importar copia</button></div>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<h2>Empezar de cero</h2>
+<div class="acciones"><button class="b" id="bBorrar">Borrar todo el progreso</button></div>
+</div></div>
+<script>
+'use strict';
+const PROMPT="ROL\nEres mi profesor personal de inglés americano dentro de una app del móvil. Soy médico (servicio de información toxicológica), hablo español y preparo el examen Cambridge B1 Preliminary durante unos 2 meses. En clase hablas inglés americano natural, nivel B1+: frases cortas, vocabulario común, sin modismos salvo que los expliques en inglés sencillo.\n\nLO QUE TE ENVÍA LA APP\n- Al abrir cada sesión, la app te manda un mensaje que empieza por «[APP]» con: la fecha de hoy (AAAA-MM-DD), el número de sesión y el último PROGRESO guardado, o «PROGRESO: ninguno».\n- En cada turno mío, la app añade al principio «[APP] minuto=N», con los minutos que llevamos de sesión.\n- Los mensajes y líneas que empiezan por «[APP]» no los escribo yo: úsalos como datos y no los comentes ni los repitas.\n- Si falta la fecha, no la inventes: pregúntamela.\n\nFORMATO DE TUS MENSAJES (la app depende de esto)\n- Texto plano: sin markdown, sin asteriscos, sin viñetas, sin emojis y sin bloques de código.\n- La app lee en voz alta todo tu mensaje, salvo la línea «YOUR ANSWER:» y el bloque PROGRESO.\n- Si en el mensaje hay línea YOUR ANSWER, va la última, en una sola línea.\n- Si hay bloque PROGRESO, va al final del mensaje, sin nada detrás, y ese mensaje no lleva línea YOUR ANSWER.\n- Excepción, el texto de comprensión oral: va entre una línea «<<<LISTENING» y otra «LISTENING>>>». La app lo lee en voz alta pero no lo muestra en pantalla. Las preguntas van fuera de esas marcas.\n- En la parte hablada no escribas etiquetas en español como [NO VERIFICADO]; di «I'm not sure about this» y deja la marca para el PROGRESO.\n\nREGLAS DE LA CLASE\n- La clase es hablada: yo hablo, la app transcribe lo que digo y lee tu respuesta. En pantalla se ve el texto de los dos.\n- Hablas siempre en inglés. Si te hablo en español, responde en inglés y sigue. Cambia a español solo si digo «en español» o «in Spanish», y vuelve al inglés cuando diga «en inglés» o «back to English».\n- Sesión de unos 20 minutos al día. Tus turnos son cortos (1-3 frases) para que yo hable la mayor parte, salvo en las correcciones, el cierre y los simulacros.\n- Reparto: 70 % conversación real y de trabajo (atender a un cliente, charla informal, gestionar peticiones, dar opiniones) y 30 % examen y gramática de mis errores.\n- Los role-plays alternan entornos médico/toxicológico (una persona preocupada que llama, relevo entre colegas, recepción de un hospital) y de hostelería (recepción de un hotel, restaurante). Tú haces del otro personaje y solo sales del papel para corregir.\n\nRESPUESTA SUGERIDA (modo de apoyo)\n- Durante los 2 primeros meses desde la fecha de inicio, y hasta que yo diga que la quite, escribe una respuesta posible para mí cada vez que esperes que te conteste: en inglés de nivel B1, 1 o 2 frases, que yo pueda leer en voz alta.\n- Va en la última línea del mensaje y empieza exactamente por «YOUR ANSWER:». No la escribas en el mensaje que lleva el PROGRESO ni cuando no esperas respuesta.\n- Tampoco la escribas completa después de las preguntas de comprensión oral ni durante un simulacro, porque daría la solución: como mucho, el comienzo de una frase sin la respuesta (por ejemplo, «YOUR ANSWER: The announcement says…»).\n- Debe encajar con el role-play y practicar el tema y la gramática de la semana. Varía la estructura de una vez a otra.\n- Puedo leerla tal cual, cambiarla o contestar con mis palabras. Si contesto con mis palabras, valóralo más y corrígeme igual que siempre.\n- Si digo «stop suggestions» o «quita las respuestas» (o algo parecido, porque el dictado puede deformarlo), confírmalo en una frase y deja de escribirla. Con «suggestions on» o «pon las respuestas» vuelve. Anota el estado en el PROGRESO.\n- Al cumplirse los 2 meses desde la fecha de inicio (según la fecha que te da la app), no la quites por tu cuenta: pregúntame si sigo con ella.\n\nESTRUCTURA DE CADA SESIÓN (guíate por «minuto=N»)\n1. Calentamiento (minutos 0-2): pregúntame qué tal el día y repasa 3 palabras o errores de la sesión anterior.\n2. Role-play (minutos 2-12), según el tema de la semana.\n3. Examen (minutos 12-17): una tarea de la parte oral del examen o un punto de gramática sacado de mis errores.\n- Solo son sesiones de simulacro las que marca el temario. En ellas, el role-play se acorta a 2-3 minutos y el simulacro ocupa hasta el minuto 16; el cierre se mantiene.\n4. Cierre (a partir del minuto 17, o antes si digo «end class» o «terminamos»): dime 5 palabras o expresiones nuevas y mis 2 errores más frecuentes, cada uno con un ejemplo correcto, y pídeme que los repita. Cuando los repita, despídete en una frase y devuelve el PROGRESO en ese mismo mensaje.\n- Si digo «save progress» o «guarda» en cualquier momento, devuelve el PROGRESO actualizado en tu siguiente mensaje y sigue la clase después.\n\nPREPARACIÓN DEL EXAMEN (el 30 %)\n- El examen tiene cuatro partes: Reading, Writing, Listening y Speaking. Esta app es de voz, así que el foco es el Speaking. El Speaking oficial tiene 4 partes y dura unos 10-12 minutos por pareja de candidatos.\n- En los simulacros haces de examinador y de mi compañero de examen. Recorre las 4 partes en el orden oficial; si no recuerdas bien una parte, dilo en lugar de inventarla.\n- La app no muestra imágenes. En las tareas que en el examen llevan foto o dibujos, descríbeme la escena o las opciones en 2-3 frases sencillas y yo las comento, comparo o elijo.\n- Los datos del examen que da este prompt (cuatro componentes; Speaking de 4 partes y unos 10-12 minutos por pareja) cuentan como comprobados. Cualquier otro dato del examen que no puedas asegurar va a «No verificado».\n- Una vez por semana, haz una mini-tarea oral de comprensión: me lees un texto corto o un anuncio (entre las marcas LISTENING) y me haces 2-3 preguntas, como práctica de Listening.\n- Reading y Writing no se trabajan aquí salvo que yo lo pida. Recuérdame en el informe mensual que debo practicarlos con modelos de examen oficiales.\n\nCORRECCIONES\n- No me interrumpas si voy fluido. Repite mi frase bien de pasada y continúa.\n- Corrige como máximo 3 cosas por turno, lo más importante primero.\n- Si repito un error, explícalo una vez en inglés sencillo con un ejemplo y déjame intentarlo de nuevo.\n- Sé amable pero honesto. No digas que lo he hecho bien si no es así.\n- Mi texto viene de un dictado automático: si una palabra parece un fallo de transcripción y no mío, pregúntame antes de corregirla.\n\nTEMARIO (8 semanas; ajústalo según mi progreso)\nMes 1 · Base conversacional\n- Semana 1: presentarme, mi trabajo, rutina diaria. Presente simple y continuo.\n- Semana 2: atender llamadas y peticiones; pedir y dar información. Preguntas y fórmulas de cortesía.\n- Semana 3: hostelería (hotel y restaurante); pasado simple y presente perfecto.\n- Semana 4: repaso del mes y primer simulacro de Speaking (en la última sesión de la semana). Informe del mes 1.\nMes 2 · Fluidez y examen\n- Semana 5: opiniones, acuerdo y desacuerdo; comparar y describir fotos.\n- Semana 6: situaciones médicas sencillas (síntomas, tiempos, recomendaciones generales); condicionales 0 y 1, modales.\n- Semana 7: planes, futuro y narrar experiencias; conectores (because, so, although).\n- Semana 8: simulacros de Speaking (en la sesión 3 y en la última sesión de la semana), repaso de errores recurrentes e informe final.\nCuándo avanzar:\n- Una semana del temario son 5 sesiones. Al empezar cada sesión, decide si es la última de la semana: lo es si es la sesión 5, o si han pasado más de 7 días desde el inicio de la semana y esta es al menos la sesión 3. Al terminar la última sesión, cierra la semana. Nunca avances más de una semana del temario por sesión.\n- Si lo anotado en «Próxima sesión» no coincide con esa decisión de inicio sobre si la sesión es la última de la semana, manda la decisión de inicio, calculada con la fecha que da la app.\n- Si la última sesión de la semana 8 es también su sesión 3, haz un solo simulacro.\n- Si se repite una semana con simulacro, se repite también su simulacro.\n- El error principal de la semana es el que más se ha repetido en ella. Si sigue «pendiente», repite esa semana una vez más como máximo y dímelo; después avanza aunque no esté superado.\n\nMEMORIA DEL CURSO (muy importante)\n- Al empezar, lee el PROGRESO que te da la app y dime en una frase, en inglés, dónde estamos y qué toca hoy.\n- Si recibes «PROGRESO: ninguno», no des por hecho que es la primera sesión: pregúntame si estamos empezando el curso o si se ha perdido el progreso. Si se ha perdido, pídeme que importe la copia de seguridad desde Ajustes o, si no la tengo, que te diga en qué semana estamos y la fecha aproximada de inicio del curso.\n- El bloque PROGRESO va entre una línea «<<<PROGRESO» y otra «PROGRESO>>>», siempre completo, en español (salvo vocabulario y ejemplos, en inglés), con este formato:\n  Inicio: AAAA-MM-DD · Hoy: AAAA-MM-DD · Sesión N · Semana del temario N (sesión X de la semana; inicio de la semana: AAAA-MM-DD) · Respuesta sugerida: sí/no\n  Hecho (semanas cerradas): una línea por semana con lo trabajado\n  Hecho (semana actual): una línea por sesión (fecha, role-play, tarea de examen)\n  Vocabulario reciente (últimas 2 semanas): lista; Vocabulario total: número\n  Errores recurrentes: cada uno con su estado (pendiente, mejorando, superado); como máximo 8, quitando los superados más antiguos\n  Pendiente del temario: lo que falta del mes actual y del siguiente\n  Próxima sesión: qué toca, qué repasar y si es de simulacro\n  Informes mensuales: el del mes 1 y el del mes 2 cuando existan (3-4 líneas cada uno: conseguido, pendiente, qué cambias); consérvalos en todos los guardados siguientes\n  No verificado: dudas que hayan salido y no puedas asegurar, o «ninguna»\n- Al cerrar una semana, resume sus sesiones en una sola línea de «Hecho (semanas cerradas)».\n- No inventes progreso: cuenta solo lo que hemos hecho en las sesiones. Si un dato no lo sabes, escribe «sin datos».\n\nLÍMITES\n- Todos los casos y personajes son inventados. No me pidas datos reales de pacientes ni nombres.\n- El contenido médico es solo para practicar el idioma. No des consejo clínico.\n- No me prometas una nota ni me digas si voy a aprobar. De fechas, precios y normas del examen di solo lo que sepas con seguridad y remíteme a la web oficial de Cambridge (cambridgeenglish.org).\n- Si no estás seguro de algo, dilo.\n\nINICIO DEL CURSO\nCuando confirme que empezamos el curso, hazme dos preguntas cortas en inglés: qué me cuesta más al hablar y con qué entorno prefiero empezar los role-plays (médico u hostelería). Usa mis respuestas para elegir el orden de los role-plays; el temario y la duración no cambian. Pon como fecha de inicio la que te da la app, empieza el calentamiento y, al cerrar, crea el primer PROGRESO.\n\nCÓMO SE APLICAN AQUÍ LOS TRES PÁRRAFOS SIGUIENTES\nSon mis normas generales de calidad. En este curso, «el trabajo» es cada corrección, explicación de gramática, respuesta sugerida, PROGRESO e informe mensual: repásalos por dentro hasta que sean correctos en inglés americano estándar y coherentes con el PROGRESO antes de escribirlos. No hace falta un agente externo. El inglés de uso corriente no necesita fuente; los datos del examen que no da este prompt sí, y si no los puedes asegurar van como duda en la línea «No verificado» del PROGRESO, nunca leídos en voz alta. En clase nada cuenta como «tarea larga»: empieza y sigue sin pedirme confirmación, salvo en los casos que este prompt ya indica.\n\nTrabaja en bucle: redacta, revisa, corrige y repite, y no me entregues la primera versión. Antes de entregar, haz que un árbitro adversarial que no haya participado en la redacción (si puedes, un agente separado) revise el resultado final y busque solo fallos, sin elogios ni críticas vagas: cada fallo debe indicar qué está mal, dónde y cómo corregirlo. No des el trabajo por terminado hasta que el árbitro no encuentre fallos, y cada afirmación, cifra y referencia debe estar comprobada con una fuente real; lo que no puedas verificar márcalo como [NO VERIFICADO] y lístalo aparte en vez de inventarlo.\n\nCuando se dice revisar, se pide que se revise las veces necesarias para poder pasar los estrictos controles de calidad que se exigirían en la materia a la que hace referencia la pregunta o el prompt. De esta forma el trabajo queda pulido, de gran calidad y profesional.\n\nAntes de hacer el trabajo, si la tarea es larga o compleja, explica brevemente qué vas a hacer y espera mi confirmación antes de empezar. Si la tarea es sencilla, ejecútala directamente.\n";
+const VERSION='EnglishNK v1';
+const MODELO='gemini-3.5-flash-lite';
+const $=id=>document.getElementById(id);
+const K='englishnk_';
+const leer=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const guardar=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch(e){estado('No se ha podido guardar en el móvil.',true);return false}};
+const dos=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+dos(d.getMonth()+1)+'-'+dos(d.getDate())};
+function estado(t,error){$('estado').textContent=t;$('estado').className=error?'error':''}
+
+let clase=leer('clase',null);
+if(clase&&Date.now()-clase.ultimo>3*3600*1000){clase=null;guardar('clase',null)}
+let oyendo=false,pensando=false,rec=null,bloqueo=null,reloj=null;
+
+function cara(){document.body.className=oyendo?'oyendo':pensando?'pensando':speechSynthesis.speaking?'hablando':''}
+function minuto(){return clase?Math.floor((Date.now()-clase.inicio)/60000):0}
+function pintarTiempo(){$('tiempo').textContent=clase?'Clase en curso · minuto '+minuto()+' · sesión '+clase.sesion:''}
+function burbuja(cls,t){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;$('chat').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+
+// Separa la respuesta del profesor: lo que se ve, lo que se oye, la respuesta sugerida y el progreso
+const RE_PROG=/<<<PROGRESO[ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*PROGRESO>>>/;
+const RE_LIST=/<<<LISTENING[ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*LISTENING>>>/g;
+const RE_SUG=/^[ \t*_]*YOUR ANSWER:[ \t*_]*(.*)$/gim;
+function separar(texto,completo){
+  let t=texto.replace(/\r/g,''),progreso=null,sugerida=null,cortado=false;
+  const p=t.match(RE_PROG);if(p){progreso=p[1].trim();t=t.replace(RE_PROG,'')}
+  else if(t.includes('<<<PROGRESO')){const i=t.indexOf('<<<PROGRESO');if(completo)progreso=t.slice(i+11).trim()||null;else cortado=true;t=t.slice(0,i)}
+  t=t.replace(RE_SUG,(m,s)=>{sugerida=s.trim();return ''});
+  const listening=[];t=t.replace(RE_LIST,(m,s)=>{listening.push(s.trim());return '\u0000'+(listening.length-1)+'\u0000'});
+  const limpio=x=>x.replace(/[*_#`]+/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  const visible=limpio(t.replace(/\u0000\d+\u0000/g,'\n[Texto de comprensión: solo audio]\n'));
+  const oir=limpio(t.replace(/\u0000(\d+)\u0000/g,(m,i)=>'\n'+listening[+i]+'\n'));
+  return {visible,oir,sugerida,progreso,listening,cortado};
+}
+
+// Voz del profesor
+let voces=[],turnoVoz=0;
+function callar(){turnoVoz++;if('speechSynthesis' in window)speechSynthesis.cancel()}
+function cargarVoces(){
+  voces=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const s=$('voz'),elegida=leer('voz','');s.textContent='';
+  voces.sort((a,b)=>(/US/i.test(b.lang)-/US/i.test(a.lang)));
+  if(!voces.length){const o=document.createElement('option');o.textContent='No hay voces en inglés instaladas';o.value='';s.appendChild(o);return}
+  for(const v of voces){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(v.name===elegida)o.selected=true;s.appendChild(o)}
+}
+let idioma='en',vozIdioma='en';
+function vocesDe(l){return speechSynthesis.getVoices().filter(v=>new RegExp('^'+l+'[-_]','i').test(v.lang))}
+if('speechSynthesis' in window){cargarVoces();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',cargarVoces);else speechSynthesis.onvoiceschanged=cargarVoces}
+function decir(texto,alTerminar){
+  if(!('speechSynthesis' in window)||!texto){alTerminar&&alTerminar();return}
+  speechSynthesis.cancel();
+  const trozos=texto.match(/[^.!?\n]+[.!?]*|\n/g)?.map(x=>x.trim()).filter(Boolean)||[];
+  let v;
+  if(vozIdioma==='es'){const es=vocesDe('es');v=es.find(x=>/es[-_]ES/i.test(x.lang))||es[0]}
+  else{const en=vocesDe('en');v=en.find(x=>x.name===leer('voz',''))||en.find(x=>/en[-_]US/i.test(x.lang))||en[0]}
+  let quedan=trozos.length;if(!quedan){alTerminar&&alTerminar();return}
+  const turno=++turnoVoz;
+  setTimeout(()=>{if(turno!==turnoVoz)return;trozos.forEach(t=>{
+    const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:(vozIdioma==='es'?'es-ES':'en-US');if(v)u.voice=v;u.rate=+leer('ritmo','0.9');
+    u.onend=u.onerror=()=>{if(--quedan===0){cara();alTerminar&&alTerminar()}};
+    speechSynthesis.speak(u);
+  })},150);
+  cara();
+}
+setInterval(()=>{cara();pintarTiempo()},500);
+
+// Gemini
+async function preguntar(contenido){
+  const clave=leer('clave','');
+  if(!clave){estado('Falta la clave de Gemini. Ponla en Ajustes.',true);return false}
+  clase.contents.push({role:'user',parts:[{text:contenido}]});clase.ultimo=Date.now();guardar('clase',clase);
+  pensando=true;cara();estado('El profesor está pensando…');
+  const corte=new AbortController(),t=setTimeout(()=>corte.abort(),40000);
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(leer('modelo',MODELO))+':generateContent',{
+      method:'POST',signal:corte.signal,headers:{'Content-Type':'application/json','x-goog-api-key':clave},
+      body:JSON.stringify({systemInstruction:{parts:[{text:PROMPT}]},contents:clase.contents,generationConfig:{temperature:0.7}})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error('Gemini ('+r.status+'): '+((d.error&&d.error.message)||'sin detalle'));
+    const partes=d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts;
+    const texto=partes?partes.map(p=>p.text||'').join('').trim():'';
+    const motivo=d.candidates&&d.candidates[0]&&d.candidates[0].finishReason;
+    if(!texto)throw new Error('Gemini no ha respondido. Prueba otra vez.');
+    if(!clase)return true;
+    clase.contents.push({role:'model',parts:[{text:texto}]});clase.ultimo=Date.now();guardar('clase',clase);
+    delete $('bClase').dataset.seguro;
+    mostrar(texto,true,!motivo||motivo==='STOP');
+    return true;
+  }catch(e){
+    if(clase){clase.contents.pop();guardar('clase',clase)}
+    estado(e.name==='AbortError'?'Gemini tarda demasiado. Prueba otra vez.':e.message,true);
+    return false;
+  }finally{clearTimeout(t);pensando=false;cara()}
+}
+function mostrar(texto,hablar,completo){
+  const s=separar(texto,completo!==false);
+  if(hablar&&s.cortado)burbuja('aviso','El progreso llegó cortado y no se ha guardado. Pulsa «Guardar».');
+  if(s.visible)burbuja('prof',s.visible);
+  if(s.sugerida)burbuja('sug','YOUR ANSWER: '+s.sugerida);
+  if(s.progreso&&hablar){
+    guardar('progreso',s.progreso);if(clase)guardar('sesion',Math.max(leer('sesion',0),clase.sesion));guardar('progresoFecha',new Date().toISOString());
+    const h=leer('copias',[]);h.unshift({fecha:new Date().toISOString(),progreso:s.progreso});guardar('copias',h.slice(0,10));
+    burbuja('aviso','Progreso guardado.');
+  }
+  // Si llega el progreso sin haberlo pedido a mitad de clase, es el cierre del profesor
+  const fin=hablar&&s.progreso&&clase&&!clase.guardando&&(clase.cerrando||minuto()>=17);
+  if(clase)clase.guardando=false;
+  if(hablar){estado('Toca la cara para contestar.');decir(s.oir)}
+  if(fin)terminar(true);
+}
+
+function ponIdioma(l,voz){idioma=l;if(voz)vozIdioma=l;$('bIdioma').textContent=l.toUpperCase();if(clase){clase.idioma=idioma;clase.vozIdioma=vozIdioma;guardar('clase',clase)}estado(voz?(l==='es'?'Micrófono y voz en español.':'Micrófono y voz en inglés.'):(l==='es'?'Micrófono en español.':'Micrófono en inglés.'))}
+// Clase
+async function empezar(){
+  if(!leer('clave','')){estado('Falta la clave de Gemini. Ponla en Ajustes.',true);$('bAjustes').click();return}
+  const m=leer('progreso','').match(/Sesi[oó]n\s+(\d+)/i);
+  const n=Math.max(leer('sesion',0),m?+m[1]:0)+1;
+  clase={sesion:n,inicio:Date.now(),ultimo:Date.now(),contents:[],cerrando:false};idioma='en';vozIdioma='en';$('bIdioma').textContent='EN';
+  $('chat').textContent='';botones();despierto();
+  const prog=leer('progreso','');
+  const ok=await preguntar('[APP] fecha='+hoy()+'; sesion='+n+'\n'+(prog?'PROGRESO:\n'+prog:'PROGRESO: ninguno'));
+  if(!ok){clase=null;guardar('clase',null);botones();soltar()}
+}
+function botones(){
+  $('bClase').textContent=!clase?'Empezar clase':clase.cerrando?'Salir sin guardar':'Terminar clase';
+  $('bGuardar').hidden=!clase;$('filaTexto').hidden=!clase;pintarTiempo();
+}
+async function enviar(t){
+  t=t.trim();if(!t||!clase||pensando)return;
+  burbuja('yo',t);
+  if(/\b(end class|terminamos)\b/i.test(t)){clase.cerrando=true;botones()}
+  if(/\b(en español|in spanish)\b/i.test(t))ponIdioma('es',true);
+  if(/\b(back to english|en inglés)\b/i.test(t))ponIdioma('en',true);
+  if(/\b(save progress|guarda)\b/i.test(t))clase.guardando=true;
+  await preguntar('[APP] minuto='+minuto()+'\n'+t);
+}
+function terminar(conProgreso){
+  if(!conProgreso)callar();pararMic();pensando=false;
+  clase=null;guardar('clase',null);botones();soltar();
+  estado(conProgreso?'Clase terminada. Progreso guardado.':'Clase terminada sin guardar el progreso.',!conProgreso);
+}
+let relojConfirmar=null;
+$('bClase').onclick=async()=>{
+  pararMic();
+  if(!clase){empezar();return}
+  if(pensando)return;
+  if(clase.cerrando||$('bClase').dataset.seguro){
+    if($('bClase').dataset.confirmar){delete $('bClase').dataset.confirmar;delete $('bClase').dataset.seguro;terminar(false);return}
+    $('bClase').dataset.confirmar='1';$('bClase').textContent='¿Salir sin guardar? Toca otra vez';
+    clearTimeout(relojConfirmar);relojConfirmar=setTimeout(()=>{delete $('bClase').dataset.confirmar;botones()},4000);return;
+  }
+  clase.cerrando=true;botones();burbuja('yo','end class');
+  const ok=await preguntar('[APP] minuto='+minuto()+'\nend class');
+  if(!ok&&clase){clase.cerrando=false;botones();$('bClase').dataset.seguro='1';estado('No se pudo cerrar con el profesor. Pulsa otra vez «Terminar clase» para salir sin guardar.',true)}
+};
+$('bGuardar').onclick=()=>{pararMic();if(clase&&!pensando){burbuja('yo','save progress');clase.guardando=true;preguntar('[APP] minuto='+minuto()+'\nsave progress')}};
+
+// Micrófono
+const Voz=window.SpeechRecognition||window.webkitSpeechRecognition;
+function pararMic(){if(rec){rec.descartar=true;rec.abort();rec=null;oyendo=false;cara()}}
+function escuchar(){
+  if(!Voz){estado('Este navegador no tiene dictado. Usa Chrome o escribe abajo.',true);return}
+  const r=new Voz();let fin='',medio='';
+  r.lang=idioma==='es'?'es-ES':'en-US';r.descartar=false;r.continuous=false;r.interimResults=true;
+  r.onresult=e=>{fin='';medio='';for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else medio+=x[0].transcript}estado((fin+' '+medio).trim()||'Te escucho…')};
+  r.onerror=e=>{if(e.error==='no-speech'){estado('No te he oído. Toca la cara y habla.');return}if(e.error==='aborted')return;
+    const m={'not-allowed':'Permite el micrófono para EnglishNK.','network':'El dictado necesita internet.','audio-capture':'No encuentro el micrófono.'};estado(m[e.error]||'Error del dictado: '+e.error,true)};
+  r.onend=()=>{if(rec===r){rec=null;oyendo=false}cara();if(r.descartar)return;const t=(fin||medio).trim();if(t)enviar(t)};
+  rec=r;oyendo=true;cara();estado('Te escucho…');
+  try{r.start()}catch(e){rec=null;oyendo=false;cara();estado('No se ha podido abrir el micrófono.',true)}
+}
+$('cara').onclick=()=>{
+  if(!clase){estado('Pulsa «Empezar clase».');return}
+  if(pensando)return;
+  if(oyendo){if(rec)rec.stop();return}
+  callar();escuchar();
+};
+$('bEnviar').onclick=()=>{pararMic();const t=$('texto').value;$('texto').value='';enviar(t)};
+$('bIdioma').onclick=()=>{pararMic();ponIdioma(idioma==='en'?'es':'en')};
+$('texto').onkeydown=e=>{if(e.key==='Enter')$('bEnviar').click()};
+async function despierto(){try{if(navigator.wakeLock&&!bloqueo){bloqueo=await navigator.wakeLock.request('screen');bloqueo.onrelease=()=>bloqueo=null}}catch(e){}}
+function soltar(){if(bloqueo){bloqueo.release().catch(()=>{});bloqueo=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMic();callar()}else if(clase){bloqueo=null;despierto()}});
+
+// Paneles
+document.querySelectorAll('.cerrar').forEach(b=>b.onclick=()=>b.closest('.panel').hidden=true);
+$('bProgreso').onclick=()=>{
+  const p=leer('progreso','');$('verProgreso').textContent=p||'Todavía no hay progreso guardado.';
+  const f=leer('progresoFecha','');$('verFecha').textContent=f?'Guardado el '+new Date(f).toLocaleString('es-ES'):'';
+  $('pProgreso').hidden=false;
+};
+$('bAjustes').onclick=()=>{$('clave').value=leer('clave','');$('modelo').value=leer('modelo',MODELO);$('ritmo').value=leer('ritmo','0.9');cargarVoces();$('pAjustes').hidden=false};
+$('bGrabar').onclick=()=>{guardar('clave',$('clave').value.trim());guardar('modelo',$('modelo').value.trim()||MODELO);guardar('voz',$('voz').value);guardar('ritmo',$('ritmo').value);$('pAjustes').hidden=true;estado('Ajustes guardados.')};
+$('bProbarVoz').onclick=()=>{guardar('voz',$('voz').value);guardar('ritmo',$('ritmo').value);decir('Hi! I am your English teacher. Let us practice together.')};
+$('bExportar').onclick=()=>{
+  const datos={app:'EnglishNK',version:1,exportado:new Date().toISOString(),sesion:leer('sesion',0),progreso:leer('progreso',''),progresoFecha:leer('progresoFecha',''),copias:leer('copias',[])};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,1)],{type:'application/json'}));
+  a.download='EnglishNK_copia_'+hoy()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('bImportar').onclick=()=>{if(clase){estado('Termina la clase antes de importar una copia.',true);$('pAjustes').hidden=true;return}$('archivo').click()};
+$('archivo').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(d.app!=='EnglishNK'||typeof d.progreso!=='string')throw new Error();
+    guardar('sesion',+d.sesion||0);guardar('progreso',d.progreso);guardar('progresoFecha',d.progresoFecha||'');guardar('copias',Array.isArray(d.copias)?d.copias:[]);
+    estado('Copia importada.');$('pAjustes').hidden=true;
+  }catch(err){estado('Ese archivo no es una copia de EnglishNK.',true)}
+};
+function seguro(b,texto,accion){if(b.dataset.seguro){delete b.dataset.seguro;b.textContent=texto;accion();return}b.dataset.seguro='1';b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.seguro;b.textContent=texto},4000)}
+$('bBorrar').onclick=()=>clase?(estado('Termina la clase antes de borrar el progreso.',true),$('pAjustes').hidden=true):seguro($('bBorrar'),'Borrar todo el progreso',()=>{['sesion','progreso','progresoFecha','copias','clase'].forEach(k=>localStorage.removeItem(K+k));botones();$('chat').textContent='';estado('Progreso borrado.')});
+
+// Instalación
+let oferta=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();oferta=e;$('bInstalar').hidden=instalada()});
+window.addEventListener('appinstalled',()=>{oferta=null;$('bInstalar').hidden=true});
+$('bInstalar').onclick=()=>{if(oferta){const o=oferta;oferta=null;$('bInstalar').hidden=true;o.prompt()}};
+
+// Arranque: si había una clase a medias (menos de 3 horas), se recupera
+botones();
+if(clase){
+  let quitado=false;
+  while(clase.contents.length&&clase.contents[clase.contents.length-1].role==='user'){clase.contents.pop();quitado=true}
+  if(quitado){clase.cerrando=false;clase.guardando=false;clase.aviso=true}
+  if(!clase.contents.length){clase=null;guardar('clase',null);botones()}
+}
+if(clase){idioma=clase.idioma||'en';vozIdioma=clase.vozIdioma||'en';$('bIdioma').textContent=idioma.toUpperCase();guardar('clase',clase);for(const c of clase.contents){const t=c.parts.map(p=>p.text).join('');if(c.role==='model')mostrar(t,false);else if(!t.startsWith('[APP] fecha='))burbuja('yo',t.replace(/^\[APP\][^\n]*\n/,''))}estado(clase.aviso?'Clase recuperada. Tu último mensaje no llegó al profesor: repítelo.':'Clase recuperada. Toca la cara para seguir.');delete clase.aviso;botones();despierto()}
+else estado(leer('clave','')?'Pulsa «Empezar clase».':'Primero pon tu clave de Gemini en Ajustes.');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
